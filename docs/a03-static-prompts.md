@@ -265,3 +265,28 @@ Where it goes: replaces the SVG at the right of `.mh-final-grid` in `app/mentis/
 
 ## A-22 verdict: accepted and live (2026-12-13)
 Passes first time. Anatomy: child's two hands support the rover from below (five fingers visible), parent's right hand on chest and left hand open, five fingers each, both arms trace to their sleeves. Story: finished rover, red LED lit, laptop closed, kit tub closed, no guide, no text, no logos; parent is at home (no parent-absent implication). Characters match A-01/A-04/A-05. Nit accepted: the rover is turned so its sensor eyes face the camera, not the parent. Live as `public/mentis/home/A-22-moment.webp` (1200x1200, 81 KB) in the final section, replacing the SVG, with caption "Illustrative image, not a real family." Photos now live: A-01 hero, A-05 Solution, A-04 Why, A-17 Learning, A-22 Final.
+
+---
+
+# A-23 ask: Open Graph / share card
+
+Purpose: the image shown when the page link is shared (WhatsApp, LinkedIn, X, iMessage, Slack). Today there is none (`app/mentis/home/layout.tsx` has no `openGraph.images`, and Twitter uses the small "summary" card). PNG, 1200x630 (1.91:1), under 200 KB after compression. Attach: `A-01-hero-v2.webp` and `docs/a05-edit-assets/mentis-logo-black.png` (the real logo).
+
+## Content (exact, nothing else)
+- Logo: the real Mentis logo, unchanged (black wordmark, brain-shaped M), top-left.
+- Headline, two lines: "Your time back." in Dark Ink #1E1A33, then "Their time well spent." in Violet #5A40EE. Serif bold (Cormorant Garamond style), about 76 px tall letters, tight line spacing.
+- One small supporting line under the headline in Poppins-style sans, #4A4560, about 26 px: "A guide and an activity kit, at your home. Early access."
+- Photo: A-01 (child + guide + rover) on the right in a rounded card with a 3 px #1E1A33 border and a hard offset shadow (6 px right and down, solid #1E1A33), tilted 1.5 degrees.
+- No other text, no buttons, no URLs, no badges, no prices, no "book now".
+
+## Style
+Background paper #F7F1E3 with a faint notebook grid (1 px lines, 5% ink, 32 px squares). Inventor's-notebook feel as on the page. Palette only: paper, ink, violet, amber #F4A52C (one small underline or star under "well spent" at most), coral #EE6A55 nowhere. Generous margins (60 px). Safe zone: keep logo, headline and photo inside the central 1000x500 px, because some apps crop the edges.
+
+## Prompt (paste with the two files attached)
+"Create a 1200x630 px social share card (PNG). Background: warm paper #F7F1E3 with a very faint square notebook grid. Top-left, small: the attached Mentis logo exactly as supplied, do not redraw or change it. Left half, large, two lines of bold elegant serif text: 'Your time back.' in dark ink #1E1A33 and below it 'Their time well spent.' in violet #5A40EE. Under it, one smaller sans-serif line in #4A4560: 'A guide and an activity kit, at your home. Early access.' Right half: the attached photo in a rounded-corner card with a 3 px dark ink #1E1A33 border and a hard solid offset shadow 6 px right and down, tilted 1.5 degrees. Keep all content inside the central 1000x500 px with 60 px margins. No other text, no URL, no button, no price. Make sure the headline spelling is exactly as given and the text is crisp and readable at thumbnail size (300 px wide)."
+
+## Checks I run on delivery
+Exact spelling of all text (character by character); logo identical to the supplied file (brain-shaped M, lowercase entis); colours match (#1E1A33, #5A40EE, paper); photo is A-01-hero-v2 unmodified (peach polo, ink logo); legible at 300 px wide and at WhatsApp's small crop; content inside the 1000x500 safe zone; 1200x630 exactly; under 200 KB. Then I wire it: `openGraph.images` (1200x630, alt text), `twitter.card: "summary_large_image"` and `twitter.images`, in `app/mentis/home/layout.tsx`.
+
+## Fallback if AI text or logo comes out wrong (likely at least once)
+I can build the card exactly myself from the real logo, the page fonts and A-01 (no AI text, no chance of a misspelling or a redrawn logo), then you review it. Say so and I will skip ChatGPT for this one.
