@@ -290,3 +290,6 @@ Exact spelling of all text (character by character); logo identical to the suppl
 
 ## Fallback if AI text or logo comes out wrong (likely at least once)
 I can build the card exactly myself from the real logo, the page fonts and A-01 (no AI text, no chance of a misspelling or a redrawn logo), then you review it. Say so and I will skip ChatGPT for this one.
+
+## A-23 built in code, live (2026-12-13)
+Built without ChatGPT to guarantee exact text and logo: a temporary route rendered the card with the page's own fonts (Cormorant Garamond bold, Poppins), the real `logo.svg`, and `A-01-hero-v2.webp`, captured with headless Chrome at 1200x630 and saved as `public/mentis/og-mentis-home.jpg` (89 KB, JPEG for broad share-app support). Temporary route deleted. Wired in `app/mentis/home/layout.tsx` (`openGraph.images`, `twitter.card = summary_large_image`, alt text). To change the card text or photo, recreate the temporary route (see git history of this note) and re-capture.

@@ -25,8 +25,21 @@ export const metadata: Metadata = {
     locale: "en_IN",
     title: SITE.title,
     description: SITE.description,
+    images: [
+      {
+        url: "/mentis/og-mentis-home.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Mentis: Your time back. Their time well spent. A child building a robot rover with a guide at home.",
+      },
+    ],
   },
-  twitter: { card: "summary", title: SITE.title, description: SITE.description },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE.title,
+    description: SITE.description,
+    images: ["/mentis/og-mentis-home.jpg"],
+  },
   // Browser-tab icon: the Mentis gear "M" on paper (public/mentis/favicon.svg, cropped from logo.svg).
   icons: { icon: "/mentis/favicon.svg", shortcut: "/mentis/favicon.svg" },
 };
