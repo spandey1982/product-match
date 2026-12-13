@@ -1,0 +1,267 @@
+# A-03 static prompt pack (7 remaining scenes)
+
+Decision 2026-12-09: all situation scenes are **static single images** for now (no layers, no steam, no glow). Supersedes the layers part of `a03-generation-brief.md`; its style fingerprint and review checklist still apply.
+
+How to use: in ChatGPT, attach the accepted A-03-03 (`public/mentis/home/spot/A-03-03-base-v2.webp`), paste the PREAMBLE, then ONE scene line. One image per message. Ask for 2 options if it allows. Save as `A-03-0N-base.webp` (WebP with alpha, 1254x1254).
+
+## PREAMBLE (paste first, every time)
+
+Using the attached image as the exact style reference (hand-inked dark navy outline, flat watercolour washes with faint paper grain, objects resting on an irregular torn-paper scrap in warm cream/sand with one strip of violet washi tape on a corner), create a new editorial spot illustration with a transparent background. Palette only: cream, sand, teal, mustard yellow, orange, leaf green, violet, coral, navy ink. No gradients, no glossy highlights, no glow, no text or numbers, no people or hands, no shadow outside the paper scrap, no steam or motion lines. Square 1254x1254, the scrap fills about 85% of the width and is centred. Torn-scrap shape must differ from the reference, and put the tape on a different corner. Exactly one violet accent on the objects beyond the tape. Subject:
+
+## SCENE LINES (append one)
+
+- **A-03-01 Meeting** (violet accent: pencil): An open laptop whose screen shows four plain coloured blocks like a video call (teal, mustard, cream, violet-tinted), a small notepad with a pencil beside it, and a round teal desk clock with no numbers.
+- **A-03-02 Focus** (violet accent: mug): A desk lamp with an orange shade (lamp off or lit without any glow effect) over a neat stack of papers, a pencil, and a small mug; one page lies finished on top with lines only, no words.
+- **A-03-04 Step out** (violet accent: key tag): A front door drawn in dashed ink outline, calm and unfinished, with a brass-coloured knob, a wall hook holding a house key on a violet tag, and a doormat. Soft and pensive, nothing alarming.
+- **A-03-05 Screens to building** (violet accent: one brick): A phone lying face-down, and beside it a small stack of three chunky building bricks (teal, mustard, violet) with studs.
+- **A-03-06 School project** (violet accent: sticky note): A poster board propped up with a hand-drawn winding line sketch on it, a pencil, a glue stick, and a stack of three sticky notes (yellow, teal, violet) with no writing.
+- **A-03-07 Chapter** (violet accent: bookmark ribbon): An open textbook with squiggle lines in place of text, one line already highlighted in mustard, a mustard highlighter pen lying across the corner, and a violet bookmark ribbon.
+- **A-03-08 Bored** (violet accent: paper aeroplane): A hand-inked lightbulb switched off (cream glass) beside a half-built brass gear and a folded paper aeroplane, and a pencil.
+
+## Verification (I run this on each delivery before it goes live)
+
+Same checklist as `a03-generation-brief.md` section 6: style match with A-03-03, palette only, one violet accent, no text/people/hands, clean alpha edge on cream (#FFFDF7) and paper (#F7F1E3), readable at ~280 px, one family when viewed together, under ~120 KB after my resize to 900 px. Wiring is one line each in `lib/mentis-home/spot.ts` (`layers: []`); bump the filename (`-v2`) when replacing.
+
+## After A-03 (next, in this order)
+
+1. **A-04** parent+child "moment" photo (4:5, uses A-01 as reference for same look). Needs the founder's decision on how a child may be shown; use the same style rules as A-01.
+2. **A-05** guide arriving at a front door with kit bag (3:2).
+3. **A-17 / A-22** hands-at-work desk photo and the closing scene.
+4. Illustration sets (A-06 kit states, A-07 four mode illustrations, A-21 role pictograms): ask for these in the A-03-03 ink-and-wash style too, so the page stays one family. The layered ones (A-08 to A-12, A-18) wait until the page design settles.
+
+---
+
+# A-04 ask: parent + child "moment" photo (same rules as A-01)
+
+Purpose: the Situations section, scenario 1 ("I have a meeting in 20 minutes"). Shows the relief, the parent working and the child absorbed. Format: photo, 4:5, 1200x1500, WebP, about 140 KB after my resize. Attach A-01 (`public/mentis/home/A-01-hero.webp`) as the look reference.
+
+## Rules inherited from A-01
+- Same look: warm afternoon light, window on the left, wood table, green plants; same home, same child (mustard tee, about #e8a825), natural not stock-posed.
+- Child shown only as in A-01: engaged in an activity, face not the focus (three-quarter back or side view, or looking down at the work). No close-up of the child's face, no school uniform, no logos or readable text.
+- No guide in this shot (the point is the parent is free). No branded kit logo needed; a lavender-purple kit tub (about #b08ae8) with white latches may sit on the table, no text on it.
+- Palette stays with the site: cream, wood, teal, mustard, violet accents. No neon, no filters, no heavy depth-of-field blur.
+- Nothing implying booking, rapid arrival or supervision claims: this is a home moment, not a service demonstration.
+
+## Prompt (paste with A-01 attached)
+"Using the attached photo as the exact look reference (same home, warm afternoon light from a window on the left, wood table, green plants, same colour grade), create a new candid photo, portrait 4:5. A parent sits a few metres away at a desk or sofa working on a laptop, calm and focused, face turned slightly away from the camera, wearing smart-casual clothes. In the foreground, slightly out of focus but readable, a child in a mustard tee sits at the wooden table absorbed in building something small with bricks, wires and a lavender-purple kit tub; the child is seen from behind or in profile looking down, face not the focus. Relaxed, quiet, warm. No text, no logos, no readable screens, no phones in hands, no exaggerated smiles. Leave some calm empty space at the top and right for cropping."
+
+## Checks I run on delivery
+Same lighting and colour grade as A-01; child's face not identifiable; no text or logos; hands and fingers look natural (A-01 had merged fingers, check this); parent looks working, not posing; crops well to 4:5 and to a 1:1 square; sits well beside the cream/violet UI; under 140 KB. Where it goes: a photo moment beside scenario 1 on desktop and above the quote on mobile (I'll wire it, no layout redesign).
+
+## After A-04
+A-05 guide at the front door with kit bag (3:2), then A-17 and A-22. Same A-01 rules apply (guide uniform: deep teal polo, yellow gear logo, hair tied back).
+
+## A-04 round 1 verdict (2026-12-09): not used, regenerate
+Delivered image: strong on look (A-01 light, wood table, purple kit tub, teal cushion, mustard tee, no text or logos, child's face only partly visible, hands natural). Fails the emotional job: the parent is about 4 m away, eyes on the laptop, and the child never looks up, so it reads as two people in separate worlds rather than "I can work and still be present". My ask ("a few metres away", "face turned away") caused this; the fix is in the prompt, not the artist. Also the kit tub is cropped at the right edge.
+
+## A-04 round 2 prompt (paste with A-01 and the round-1 image attached)
+"Keep the same home, light, colour grade, child (mustard tee, curly dark hair), wood table and lavender-purple kit tub as the attached images, but change the composition so the two are clearly connected. The parent sits at the end of the same wooden table, about one metre from the child, with a laptop open, one hand on the keyboard, and has just glanced up at the child with a soft, proud smile. The child, mid-build on the small colourful vehicle, is looking up toward the parent while holding up one part to show them, face in three-quarter view, not a close-up. Both are in the same sharp focus plane, shoulders and hands visible, so it feels like a shared quiet moment: the parent is working but present. Portrait 4:5, keep the whole kit tub inside the frame, warm afternoon light from the left, no text, no logos, no readable screen, no phones, no exaggerated posing."
+
+## A-04 round 2 verdict: accepted and live (2026-12-09)
+Connected, on-look, tub in frame, hands natural. One deviation accepted by owner: child's face is visible in 3/4 view (synthetic child; eye contact is the point). Live as `public/mentis/home/A-04-moment.webp` (1122x1402, 104 KB), wired in `components/mentis-home/Situations.tsx` (`STEP_PHOTO`, scenario 1 only): beside the text on desktop (right of the quote), above the quote on phones, replacing that step's mobile illustration. Desktop stage card still shows the A-03-01 illustration.
+
+---
+
+# A-05 ask: guide arriving at the front door with the kit bag
+
+Purpose: the Solution / How section ("What if help came to you, instead?"). The moment of arrival: warm, ordinary, trustworthy. Photo, 3:2, 1500x1000, WebP, about 140 KB after my resize. Attach A-01 (guide, kit look) and A-04 (home, light, parent) as references.
+
+## Rules inherited from A-01 / A-04
+- Guide as in A-01: deep teal polo (about #0b4a47) with the yellow gear-style logo on the chest, hair tied back, no lanyard. Friendly, calm, adult; not a delivery courier, not a uniformed official.
+- The kit: the lavender-purple translucent tub (about #b08ae8) with white latches, carried in a plain tote or held by hand; no text or logos on it.
+- Same home feel: warm afternoon light, wood, green plants, same colour grade. Front door area of an Indian apartment or home, natural.
+- The child may peek in from the doorway, shown from behind or in profile, not face-forward; the parent greets at the door. Optional: only the guide and the open door with the home's warm interior behind.
+- Nothing implying real-time tracking, a fixed arrival time, an ID badge claim or "verified" status (those are not built). No text, no signage, no visible house number, no phone screens, no handshake close-ups.
+
+## Prompt (paste with A-01 and A-04 attached)
+"Using the attached photos as the exact look reference (same warm afternoon light, colour grade, home style, the guide's deep teal polo with a small yellow gear logo and hair tied back, and the lavender-purple kit tub with white latches), create a new candid wide photo, landscape 3:2. A friendly woman guide stands at the open front door of a home holding the purple kit tub in both hands, smiling warmly. In the doorway a parent greets her with a relaxed, welcoming expression, and a child in a mustard tee peeks around the parent, seen from behind or in profile. The warm living room with wood furniture and green plants glows behind them. Calm, welcoming, ordinary, not staged. No text, no logos on the tub, no signage, no house numbers, no phones, no handshakes in close-up. Leave some empty space on the left for cropping."
+
+## Checks I run on delivery
+Same look and grade as A-01/A-04; guide uniform correct (teal polo, yellow gear, hair tied back); tub readable, no text; child's face not the focus; hands natural; no implied claims (tracking, badge, verified); crops to 3:2 and 4:5; under 140 KB. I will also decide placement only after checking it does not repeat what another asset already shows (see the repetition rule below).
+
+## Repetition rule (added 2026-12-09, owner feedback)
+One idea, one medium per section: do not show the same moment as both an illustration and a photo. Situations = the eight illustrations. Photos belong to sections where no illustration already tells that story.
+
+## A-04 placement update (2026-12-09)
+Moved out of Situations (it repeated the A-03-01 illustration) into the "Why" section (`app/mentis/home/page.tsx`, `.mh-why-head`): beside the heading on desktop, above it on phones. Situations are illustration-only again (one image per scenario).
+
+## A-05 round 1 verdict and fix ask (2026-12-10)
+Round 1 (guide at the door) is strong on arrival, warmth and consistency, but needs two fixes: (1) the laptop with the crossed-out video-call symbol (bottom-right) must go; (2) the chest logo is the old yellow gear mark, not the real Mentis logo (`public/mentis/logo.svg`: black wordmark, the M drawn as a white M inside a brain shape). Owner: logo consistency is important. A temporary crop to 1250x833 removes the laptop (`public/mentis/home/A-05-arrival.webp`, not wired). Files to attach in `docs/a05-edit-assets/`: `A-05-original.png`, `mentis-logo-white.png` (white version for the dark teal polo), `mentis-logo-black.png` (reference).
+
+Paste with A-05-original.png and mentis-logo-white.png attached:
+"Edit the first image with two changes only, keeping everything else identical (people, faces, pose, door, lighting, colour grade, framing, 3:2 canvas). 1) Remove the laptop with the crossed-out video symbol and the stack of books and desk in the bottom-right corner; fill the area naturally with the warm interior wall and floor so it looks like it was never there. 2) Replace the yellow logo on the guide's polo chest with the second image, the exact Mentis logo in white (a brain-shaped M followed by 'entis'), placed small and centred on the left chest, following the fabric folds, slightly soft as printed or embroidered fabric. Reproduce the logo shape exactly as supplied: do not redraw, restyle, add a gear, or change the letters. No other text anywhere."
+
+Checks when it comes back: logo shape matches the supplied logo (brain-shaped M, lowercase 'entis'), legible but not oversized, no other text, laptop and books fully gone with no smudged patch, faces and hands unchanged from the current version.
+
+## A-05 round 2 verdict: accepted and live (2026-12-10)
+Edit passed: laptop/books/desk gone with natural porch floor and wall, faces/hands/lighting unchanged, chest logo is now the real Mentis logo in white (brain-shaped M with the M cut out to the shirt colour, lowercase "entis"; slightly soft at 1500 px, fine at display size), no other text. Live as `public/mentis/home/A-05-arrival-v2.webp` (1500x1000, 100 KB) in the Solution section (`.mh-sol`): right of the headline and paragraph on desktop, between headline and paragraph on phones, plus a handwritten "no travelling · no screen sessions · no kit to buy" note. No other assets or animation added. A-01 still has the old gear logo (same fix to be run later).
+
+---
+
+# Guide uniform FINAL: Soft Peach #F2AC94 (decided 2026-12-11) and the re-ask for guide photos
+
+Decision (owner): every Mentis guide wears a **Soft Peach polo, #F2AC94** (RGB 242,172,148), 100% opacity, warm, with the **Mentis logo in Dark Ink #1E1A33**. This supersedes the deep-teal polo with yellow gear logo from A-01 and the "uniform" notes in `homepage-asset-requests.md`. No alternative colours to be proposed. Contrast of ink logo on peach: 8.9:1 (passes).
+
+## Which assets need it
+| Asset | Status | Action |
+|---|---|---|
+| A-01 hero | live, teal polo + old gear logo | edit ask below (recolour polo + swap logo) |
+| A-05 arrival | live, teal polo + white logo | edit ask below (recolour polo + ink logo) |
+| A-17 hands-at-work, A-19 child pointing, A-20 guide silhouette, any new guide shot | not yet made | add the uniform block (below) to the prompt |
+| A-04, A-03 | no guide | no change |
+
+Files to attach (all in `docs/a05-edit-assets/`): `A-01-original.png`, `A-05-current.png`, `mentis-logo-ink.png` (the real logo in #1E1A33).
+
+## Uniform block (paste into every prompt that shows a guide)
+"The guide wears a short-sleeve polo in solid Soft Peach, exactly #F2AC94 (RGB 242,172,148), matte cotton fabric, natural folds and soft shading, not neon or orange. On the left chest, small and neatly placed, the Mentis logo exactly as in the attached logo image, in Dark Ink #1E1A33 (a brain-shaped M followed by 'entis'). Do not redraw, restyle or change the logo and add no other text. Keep the guide's face, hair, skin tone, body, pose and hands unchanged."
+
+## Edit ask: A-05 (attach A-05-current.png and mentis-logo-ink.png)
+"Edit the first image with two changes only, keeping everything else identical (all faces, pose, door, lighting, colour grade, framing, 3:2 canvas, the purple kit tub, the child's mustard tee and the parent's clothes). 1) Recolour the guide's polo shirt from deep teal to solid Soft Peach #F2AC94 (RGB 242,172,148) with natural fabric folds and shading; leave her black trousers, tote bag strap, skin and hair untouched. 2) Replace the white chest logo with the second image, the exact Mentis logo in Dark Ink #1E1A33, small on the left chest, following the fabric folds, slightly soft like printed or embroidered fabric. Reproduce the logo shape exactly as supplied. No other text."
+
+## Edit ask: A-01 (attach A-01-original.png and mentis-logo-ink.png)
+"Edit the first image with two changes only, keeping everything else identical (child, parent, rover, kit, table, window light, plants, framing, 1586x992 canvas, colour grade). 1) Recolour the guide's polo from deep teal to solid Soft Peach #F2AC94 (RGB 242,172,148), natural folds and shading; keep her/his skin, hair and any other clothing untouched. 2) Replace the yellow gear logo on the polo chest with the second image, the exact Mentis logo in Dark Ink #1E1A33, small on the left chest, following the fabric folds. Reproduce the logo shape exactly as supplied; add no other text. Do not alter the rover, the purple kit tub, or the child's mustard tee."
+
+## Checks I run on delivery (both)
+- Shirt reads as Soft Peach (about #F2AC94 in the mid-tone, not salmon, orange or pink); consistent between A-01 and A-05.
+- Logo is the real brain-shaped M, ink colour, legible, no other text.
+- Peach does not blend into the guide's skin tone or the parent's orange-print kurta in A-05 (the main risk); the polo outline stays clear.
+- Everything else unchanged: faces, hands, rover, tub, lighting; no smudged edges at the collar and sleeves.
+- File under budget after resize (A-01 about 110 KB, A-05 about 100 KB); rename to `-v2`/`-v3` when replacing live files.
+
+## After both pass
+I replace `A-01-hero.webp` (new name) and `A-05-arrival-v2.webp` (new name), re-check hero and Solution on desktop and mobile, and update the style bible. The page palette needs no change: Soft Peach is a photo/uniform colour only unless you later choose to add it as a UI accent.
+
+## Soft Peach re-edits: accepted and live (2026-12-11)
+A-01: chose the lighter variant (`A-01-hero-v2.webp`, 95 KB). Its polo reads closer to Soft Peach than the darker variant (shirt mid-tone about #f79575 vs #ee8d68; spec #F2AC94), lighting brighter and cleaner. Both logos are the real brain-shaped M in ink; the chosen one has slight speckling inside the brain shape, invisible at display size. A-05: `A-05-arrival-v3.webp` (99 KB), closest to spec (about #fca488), logo readable, rest unchanged. Both polos are a touch warmer than #F2AC94 because of the warm light grade; accepted. Hero alt text and Solution alt text now say "peach polo". Old files (`A-01-hero.webp`, `A-05-arrival-v2.webp`) kept unreferenced.
+
+---
+
+# A-17 ask: hands-at-work desk photo (Learning section)
+
+Purpose: replaces the code-drawn desk illustration in "They think they're playing. Look what they're discovering." The five handwritten notes beside it (Sketching → Imagination, Connecting components → Practical understanding, Testing → Experimentation, Fixing a mistake → Problem-solving, Explaining it to you → Communication) are already on the page, so the photo only has to SHOW those five moments on one desk. Photo, 3:2, 1500x1000, WebP, about 140 KB after my resize. Attach A-01 (`A-01-hero-v2.webp`) as the look reference.
+
+## Why it will not repeat other media
+A-01 = child + guide with the rover (faces). A-04 = child absorbed at the table. A-05 = arrival at the door. A-17 is a **hands-only, slightly overhead desk shot, no faces**, so it adds the "what they actually do" proof without repeating a person or a place already shown.
+
+## Rules inherited from A-01 / A-04 / A-05
+- Same home look: warm afternoon window light from the left, wood table, same colour grade. Same props: lavender-purple kit tub (#b08ae8, white latches, no text), purple rover with yellow wheels and two round sensor "eyes" with one red LED, yellow-handled screwdriver, teal cutting mat.
+- Children shown only as hands and forearms (mustard sleeve, #e8a825). The guide appears only as one forearm and hand in the **Soft Peach #F2AC94** polo sleeve (short sleeve), no logo visible, no face.
+- No text anywhere: the sketch notebook shows only a drawn rover outline and arrows, no words or numbers; no readable screens, no brand marks; no phones.
+- Palette stays with the site: wood, cream, purple, teal, mustard, peach accents. No neon, no filters.
+- Nothing implying measurable outcomes, grades or certificates.
+
+## Prompt (paste with A-01 attached)
+"Using the attached photo as the exact look reference (same warm afternoon window light from the left, wood table, colour grade, purple kit tub, purple rover with yellow wheels), create a new photo, landscape 3:2, taken from a slightly overhead three-quarter angle of a wooden desk. Show only hands and forearms, no faces. Left third: a child's hand (mustard sleeve) drawing with a pencil in an open sketchbook, the page showing a simple hand-drawn outline of the rover with arrows, no words. Centre: a small breadboard with a few colourful wires being connected by the child's other hand, a screwdriver and a few small parts beside it. Right third: the finished purple rover on the table with one red LED lit, the guide's forearm in a short Soft Peach #F2AC94 polo sleeve reaching in to point at a wheel while the child's hand holds a small wire; the purple kit tub partly visible at the top right. Calm, absorbed, real, unposed. Leave a slightly softer, emptier area along the lower edge. No text, no logos, no faces, no phones, no readable screens."
+
+## Checks I run on delivery
+Same lighting and grade as A-01/A-05; sleeve is Soft Peach (about #F2AC94) and the only guide cue; the five moments (sketch, wire, test, fix, explain) are all readable at the displayed size (about 560 px wide); hands and fingers natural (watch for merged or extra fingers); no text, logos or numbers on the sketchbook; rover matches A-01 (purple, yellow wheels, eyes, red LED); under 140 KB. Where it goes: replaces the SVG in `.mh-learn-fig` (alt text rewritten, caption kept as "Illustrative image, not a real family or guide."); the handwritten notes beside it stay as they are.
+
+## A-17 round 1 verdict (2026-12-10): technically good, wrong story, not used
+Passes the usual checks: Soft Peach polo, warm A-01 light, rover/tub/sensor match, no text, faces hidden, natural hands, no phones. Fails the content match:
+1. **Who is acting:** the guide is the active one (holds a sensor, points at it, lecturing); the child only draws. The page says the opposite: "They think they're playing. Look what they're discovering." and the How step says "The child decides what to try next and does the making."
+2. **Moments shown:** only Sketching is the child's. Connecting components, Testing, Fixing a mistake and Explaining it to you are not done by the child. The breadboard and rover sit untouched.
+3. **Credibility:** the child's pencil sketch is a polished, adult-quality technical drawing of the rover, which overstates what a child does and reads as stock.
+4. **Logo:** chest logo is visible and not exact (the M is slanted and the brain shape is a scalloped circle). Either supply the exact logo or keep the chest out of frame.
+Keep for later: lighting, props, composition style and Soft Peach sleeve are right.
+
+## A-17 round 2 ask: child leads, guide supports (paste with A-01-hero-v2.webp attached)
+Page claim to match, point by point:
+- Sketching → Imagination: a rough, wobbly CHILD sketch of a rover (a few simple lines, one bit rubbed out), not a clean drawing.
+- Connecting components → Practical understanding: the child's hand is plugging a jumper wire into the breadboard right now.
+- Testing → Experimentation: the rover on the table with its red LED on, one wheel turned as if just tested.
+- Fixing a mistake → Problem-solving: a wire pulled out and lying loose beside the breadboard, an eraser and pencil shavings on the sketch.
+- Explaining it to you → Communication: the child's pencil hand hovering over their sketch as if explaining; the guide's open hand resting on the table, listening, NOT pointing and NOT holding a component.
+
+"Using the attached photo as the exact look reference (same warm window light from the left, wood table, colour grade, purple kit tub and purple rover with yellow wheels), create a new photo, landscape 3:2, slightly overhead three-quarter view of a wooden desk. Show hands and forearms only, no faces. The CHILD is doing everything. Left: the child's hand (mustard sleeve) holding a pencil over an open sketchbook with a rough, wobbly child's drawing of the rover (simple shapes, a few arrows, one smudged rubbed-out part, no words), an eraser and a few pencil shavings on the page. Centre: the child's other hand pushing a coloured jumper wire into a small breadboard, one loose wire lying beside it, a few small screws and a yellow-handled screwdriver nearby. Right: the purple rover with its red LED lit, one wheel slightly turned. The guide is passive: only one forearm in a short Soft Peach #F2AC94 polo sleeve rests on the table with the hand open and relaxed, as if listening, not pointing and not holding anything. Crop so the guide's shoulder and chest are out of frame, no logo visible. Purple kit tub partly visible at the top right. Calm, absorbed, unposed. No text, no numbers, no faces, no phones, no readable screens."
+
+Checks on delivery (round 2): the child's hands do the sketching, wiring and explaining (not the guide); guide hand clearly passive; sketch reads as a child's, rough, no words; loose wire and eraser visible; LED lit; Soft Peach sleeve; no logo or chest; five moments readable at about 560 px; natural fingers; rover matches A-01; under 140 KB.
+
+---
+
+## A-17 round 2 verdict (2026-12-11): both rejected on physical accuracy
+Content now matches (child leads, guide passive, rough child sketch, wire plugged, loose wire, eraser, shavings, LED lit, Soft Peach sleeve only, no logo). Both fail on basic physical logic, which my prompt left unspecified:
+- **Image 1:** the child's pencil hand is anatomically wrong (the pencil enters the hand from the wrong side, the fingers are folded oddly, the wrist and arm do not connect cleanly to the one mustard sleeve at the corner), so the viewer reads it as a wrong or impossible hand.
+- **Image 2:** the notebook and sketch face the camera instead of the child drawing in them (the drawing is sideways/upside down for the person drawing); the wiring arm comes from the top-left while the drawing hand comes from the bottom-left, so the child seems to have arms from two different directions.
+- **Both:** the guide's two hands are clasped as one mass, which is fine, but the hands and forearms are cropped without showing which person they belong to.
+
+## PRECISION CHECKLIST for every future photo ask (added 2026-12-11)
+Every prompt that shows people or objects in use must state:
+1. **Camera:** where it is (e.g. "behind the child's right shoulder, 40 cm above the table, looking across the table") and the crop edges (what is cut off).
+2. **Each person:** where they sit, which way they face, and which edge of the frame their torso is behind. Two arms per person, both emerging from the same shoulders and sleeves, entering the frame from the edge their body is behind.
+3. **Handedness:** which hand does what (e.g. "right-handed child: pencil in right hand, left hand plugs the wire"). Name the grip (pencil held between thumb and first two fingers, tip on the paper, pencil sloping toward the person's body).
+4. **Object orientation relative to the user:** every notebook, drawing and tool is oriented for the person using it (the sketch is upright for the child; the spiral binding is on the notebook's left edge; screwdriver handle toward the user).
+5. **Counts and anatomy:** five fingers per hand, four wheels, two sensor eyes; no extra or merged fingers.
+6. **Layout:** the position of each object as left/right/in front/behind relative to the camera, using a short numbered map.
+7. **Light:** direction (from the left window) and colour grade as A-01.
+8. **Negatives:** no text, no logos unless supplied exactly, no face, no phone, no readable screen.
+9. **Checks I run on every image:** (a) trace each arm to its sleeve and shoulder; (b) count fingers; (c) rotate the picture mentally into the user's viewpoint (is the drawing upright for them?); (d) which hand holds what; (e) does it match the page copy point by point.
+
+## A-17 round 3 prompt (paste with A-01-hero-v2.webp and the round-2 image 2 attached)
+"Using the first image as the exact look reference (warm afternoon window light from the left, wood table, same colour grade, purple kit tub, purple rover with yellow wheels) and the second image as the object reference (sketchbook, breadboard, rover, screwdriver, eraser), create a new photo, landscape 3:2, with this exact arrangement.
+
+CAMERA: just behind and above the child's right shoulder, about 40 cm above the table, tilted down 35 degrees, looking across the table toward the guide. Only the child's two arms, hands and a little of the mustard short sleeves are visible; no heads, no faces. The child's body is behind the BOTTOM edge of the frame, so both of the child's arms enter the frame from the bottom edge, one on each side, both from one mustard T-shirt, parallel and natural.
+
+THE CHILD (right-handed): the right hand holds a pencil between the thumb and first two fingers, the tip on the paper, the pencil sloping toward the child's body. The left hand, at the same time, holds a coloured jumper wire between thumb and forefinger and is pushing its end into a small breadboard. Five fingers on each hand, no merged or extra fingers.
+
+LAYOUT (as seen from the camera): bottom centre-left: an open spiral sketchbook, portrait, spiral binding along its LEFT edge, its top edge facing away from the child, so the drawing is upright for the child and also upright to the camera. On the page: a rough, wobbly child's pencil drawing of a small four-wheeled rover with two round eyes and two arrows, one smudged rubbed-out part, no words or numbers; an eraser and a few pencil shavings on the page. To the left of the sketchbook, on the table: the small breadboard with two or three jumper wires plugged in, a loose blue wire lying beside it, three tiny screws. Centre right: the purple rover, front toward the camera, red LED lit, upright on all four wheels. Far side of the table, directly opposite the child: the guide, seated, seen as forearms and hands only, resting on the table with the hands loosely open side by side, relaxed, listening, not pointing and not holding anything, the guide's short sleeve in Soft Peach #F2AC94, shoulders and chest cropped out of frame at the top, no logo, no face. Top right corner: the purple kit tub partly visible.
+
+LIGHT: soft warm sunlight from the window at the left, gentle shadows to the right. No text, no logos, no phones, no readable screens, no faces."
+
+## A-17 round 3 verdict (2026-12-11): anatomy and orientation fixed, story logic wrong
+Fixed: camera behind the child, both arms from the bottom edge, five-finger pencil grip correct, notebook upright with spiral on the left, guide opposite with relaxed hands and a Soft Peach sleeve, no logo or faces, rover LED lit. Remaining problems (owner's catch):
+1. **Time logic:** the rover sketch is already complete (four wheels, eyes, arrow, shavings, eraser) yet the child is still drawing with it; the state of the objects contradicts the action.
+2. **Two things at once:** the left hand reaches out to plug a wire while the right hand draws. People do not do both; it reads staged and the child does not look absorbed.
+3. **Engagement:** with the head out of frame there is no posture showing focus.
+Conclusion: one photo cannot show all five moments as simultaneous actions. Show a believable moment where every object is in the state that matches the action, and let the five notes on the page carry the rest.
+
+## NEW CHECKLIST ITEMS (add to the precision list above)
+10. **Object state = story state:** say whether each thing is finished, in progress or not started, and make the person's action consistent (finished sketch means the pencil is down).
+11. **One action per person at a time**, using at most two hands for ONE task. Never two unrelated tasks in the two hands.
+12. **Engagement through posture** when the face is hidden: the torso leaned toward the table, head bent over the task, forearms forward, both hands on the one task.
+
+## A-17 round 4 prompt (paste with A-01-hero-v2.webp and the round-3 image attached)
+Story told left to right on one desk: sketch done (set aside) → circuit being built right now (the active moment) → rover built and tested. It covers Sketching, Connecting components, Testing and Fixing a mistake. "Explaining it to you" stays in the written notes only.
+
+"Using the first image as the exact look reference (warm afternoon window light from the left, wood table, same colour grade, purple kit tub, purple rover with yellow wheels) and the second image as the object and camera reference, create a new photo, landscape 3:2, keeping the same camera and layout style: the camera is just behind and above the child's right shoulder, about 40 cm above the table, tilted down 35 degrees, looking across the table toward the guide. The child's body is behind the bottom edge of the frame; both arms enter from the bottom edge from one mustard T-shirt. At the very bottom centre edge of the frame, the top of the child's head of dark curly hair is just visible, bent down toward the breadboard in concentration; no face is visible.
+
+THE ACTION (one task, both hands): the child is building the circuit right now. The child's LEFT hand rests flat with the fingertips holding down the far edge of the breadboard to keep it steady. The child's RIGHT hand holds a coloured jumper wire between thumb and forefinger, the wire end about 5 mm above an empty hole, about to plug it in. Both forearms point forward and converge on the breadboard. Five fingers on each hand, no merged or extra fingers. The child is leaning slightly forward over the table, completely absorbed.
+
+LAYOUT (as seen from the camera): centre front: the small white breadboard, with two or three jumper wires already plugged in, one loose blue wire lying beside it (a pulled-out mistake), three tiny screws. Left: the open spiral sketchbook, portrait, spiral on its left edge, upright for the child, showing a COMPLETE rough child's pencil drawing of a four-wheeled rover with two round eyes and two arrows, with one smudge, an eraser and a few shavings on the page; the pencil lies down on the page, parallel to the spiral, untouched, because the sketch is finished. Centre right: the purple rover, front toward the camera, upright on all four wheels, red LED lit. Far side of the table, directly opposite the child: the guide, seen as forearms and hands only, resting with the hands loosely open side by side, relaxed and attentive, short sleeve in Soft Peach #F2AC94, shoulders and chest cropped at the top, no logo, no face. Top right corner: the purple kit tub partly visible. A yellow-handled screwdriver on the table to the right.
+
+LIGHT: soft warm sunlight from the window at the left, gentle shadows to the right. No text, no numbers, no logos, no phones, no readable screens."
+
+Checks (round 4): child uses both hands for one task; the pencil is down and the sketch complete; posture reads focused (bent head, forward lean); wire visibly about to be plugged; loose wire and eraser visible; five fingers per hand; arms trace to one mustard sleeve; sketch upright for the child; guide passive; Soft Peach sleeve; no logo; under 140 KB.
+
+## A-17 round 4 verdict: accepted and live (2026-12-11)
+Passes physical and story checks: both child arms trace to one mustard sleeve at the bottom edge; left hand steadies the breadboard, right hand pinches the yellow wire end at a hole (one hand shows four fingers with the thumb hidden, fine at display size); sketch complete and upright, pencil lying down; loose blue wire and eraser and shavings; rover upright with red LED; head of curly hair at the bottom edge shows focus; guide's relaxed open hands and Soft Peach sleeve, no logo, no face. Live as `public/mentis/home/A-17-desk.webp` (1500x1000, 101 KB) in the Learning section (replaces the SVG; caption "Illustrative image, not a real family or guide."). Minor nit accepted: a tiny stray blue mark on the breadboard.
+
+---
+
+# A-22 ask: closing scene (final call-to-action section)
+
+Section: dark closing block "Whatever your day brings, give their curiosity somewhere to go. / Your time back. Their time well spent." The photo replaces the small code-drawn SVG at the right of the text (about 430 px wide).
+
+## Two changes from the original spec, and why
+1. **The parent does NOT "return home".** The page must not present parent-absent supervision as operational (it is planned and unbuilt). A parent coming through the door would imply a guide watching the child while the parent was out. Instead: the parent is at home, has just finished their own work (laptop closed), and the child shows them what they made. This still carries the payoff (their time back, their time well spent).
+2. **Square 1:1, 1200x1200, not 16:10.** The column is narrow; a square keeps both faces and the rover large and crops safely. Photo, WebP, about 140 KB after my resize. Same warm look as A-01/A-04/A-05; attach `A-01-hero-v2.webp` and `A-04-moment.webp` as references so the child and parent match.
+
+## Repetition rule check
+A-01 = child + guide building (hero). A-04 = parent working beside the child (Why). A-05 = arrival (Solution). A-17 = hands at work (Learning). A-22 = the payoff moment: the finished invention shown to the parent, both faces visible, no guide and no desk work. One new idea, so no repetition.
+
+## Prompt (paste with A-01-hero-v2.webp and A-04-moment.webp attached)
+"Using the attached photos as the exact look reference (same home, warm late-afternoon light from the window on the left, wood furniture, green plants, same colour grade, and the same child with curly dark hair in a mustard T-shirt and the same mother with dark hair in a ponytail wearing a cream top with a small orange floral print), create a new candid square photo, 1:1.
+
+CAMERA: at the child's chest height, about 3 metres away, from the child's left side so we see the child in three-quarter view and the parent facing them across the frame. Nobody looks at the camera.
+
+PEOPLE: the child stands left of centre, facing right, holding the finished purple robot rover out in front of them toward the parent with both hands (right hand flat under the middle of the chassis, left hand under the back), arms slightly extended, the rover held level with its four wheels in the air, its two round sensor eyes pointing toward the parent and one red LED lit. The child's face is turned toward the parent in three-quarter view, a proud, happy, slightly breathless smile, eyes on the parent's face. The parent is seated at the right of the frame at a wooden table or desk, turned fully toward the child, a laptop closed beside them, one hand pressed to their chest and the other open and reaching toward the rover, delighted and warm, looking at the child. Both have exactly two arms and five fingers per hand; both child's arms and hands trace to the child's mustard sleeves.
+
+LAYOUT (as seen from the camera): left third: the child, standing. Centre: the rover held between the two, the visual centre of the picture. Right third: the parent, seated, shoulders and head fully visible. Behind them a calm warm wall with a plant and a lamp. On the table to the right of the parent: the closed purple kit tub with white latches, no text. No guide in the scene. Leave calm empty wall space at the top.
+
+STATE: the evening is calm; the parent has finished work (laptop closed), the rover is finished, the sketch is not in the frame. No text, no numbers, no logos, no phones, no readable screens."
+
+## Checks I run on delivery (the full precision checklist)
+Child and parent match A-01/A-04 (same hair, mustard tee, ponytail, cream-orange top); rover matches A-01 (purple, yellow wheels, two sensor eyes, red LED) and is held level with the eyes toward the parent; trace every arm to its sleeve and shoulder; count fingers; child's smile reads proud, parent's reads delighted and warm; laptop closed; no guide; no text or logos; crops to 1:1 with both faces and the rover well inside; reads on a dark background with a light border; under 140 KB.
+Where it goes: replaces the SVG at the right of `.mh-final-grid` in `app/mentis/home/page.tsx`, with a light (on-dark) border and caption "Illustrative image, not a real family."
+
+## A-22 verdict: accepted and live (2026-12-13)
+Passes first time. Anatomy: child's two hands support the rover from below (five fingers visible), parent's right hand on chest and left hand open, five fingers each, both arms trace to their sleeves. Story: finished rover, red LED lit, laptop closed, kit tub closed, no guide, no text, no logos; parent is at home (no parent-absent implication). Characters match A-01/A-04/A-05. Nit accepted: the rover is turned so its sensor eyes face the camera, not the parent. Live as `public/mentis/home/A-22-moment.webp` (1200x1200, 81 KB) in the final section, replacing the SVG, with caption "Illustrative image, not a real family." Photos now live: A-01 hero, A-05 Solution, A-04 Why, A-17 Learning, A-22 Final.

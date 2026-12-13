@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 1200 1200">
+<title>Mentis rover — inventor notebook sketch</title>
+<g fill="none" stroke="#1E1A33" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+<!-- far wheels -->
+<g id="far-wheels"><path d="M402 653c-43-8-78 32-81 85s26 97 68 98l36-9c39-12 54-53 51-97s-30-77-74-77Z"/><path d="M389 663c-35 6-54 42-54 78s19 73 51 79"/><path d="M847 748c-33-5-60 28-61 72s22 79 56 79l30-8c32-11 46-45 43-82s-29-62-68-61Z"/></g>
+<!-- chassis -->
+<g id="chassis"><path d="M318 619 650 548 939 676 608 755Z"/><path d="M318 619v67l290 139 331-80v-69M608 755v70"/><path d="m338 638 252 121m39 11 289-69" stroke-width="3"/><path d="M389 695v32m48-10v31m259 44 103-25"/><ellipse cx="839" cy="738" rx="20" ry="22" transform="rotate(12 839 738)"/><ellipse cx="839" cy="738" rx="10" ry="12" transform="rotate(12 839 738)"/><path d="m866 718 12-4m-9 24 13-3m-19 23 11 5" stroke-width="3"/></g>
+<!-- electronics -->
+<g id="controller"><path d="m410 606 179-40 133 58-180 43Z M410 606v14l132 61 180-43v-14M542 667v14"/><path d="m480 609 70-16 53 24-71 17Z m0 0v12l52 25 71-17v-12"/><path d="m435 610 24-5m-9 14 23-5m-8 14 23-5m110 12 25-6m-9 15 25-6m-8 14 25-6" stroke-width="4"/><path d="m617 590 29-7 25 12-29 7Z m-40 60 31-7 20 10-31 7Z"/></g>
+<g id="sensor-mount"><path d="m699 629 70-16 68 30-71 18Z M725 631V500l48-11v135M725 500l48-11 24 11v130"/><path d="m709 469 137-30 54 26-139 32Z M709 469v80l52 27 139-33v-78M761 497v79"/><ellipse cx="795" cy="531" rx="26" ry="31" transform="rotate(12 795 531)"/><ellipse cx="795" cy="531" rx="17" ry="22" transform="rotate(12 795 531)"/><ellipse cx="862" cy="515" rx="26" ry="31" transform="rotate(12 862 515)"/><ellipse cx="862" cy="515" rx="17" ry="22" transform="rotate(12 862 515)"/><path d="m722 484 23 11m-23 14 23 11" stroke-width="3"/></g>
+<g id="wires" stroke-width="4"><path d="M459 603c-33-112 40-144 73-83s-4 73 25 92M480 601c-10-76 44-109 70-61s20 63 40 73M566 597c-23-132 66-163 91-85s-14 75 32 113M596 611c-10-96 68-139 101-78s-6 57 39 88M650 610c18-55 55-56 76-52M433 613c-62-35-70-85-37-100s54 41 65 79"/></g>
+<!-- near wheels -->
+<g id="near-wheels"><path d="M351 684c-50-8-91 42-93 105s30 112 80 115l43-10c45-14 66-66 61-119s-36-94-91-91Z"/><ellipse cx="337" cy="795" rx="65" ry="95" transform="rotate(5 337 795)"/><ellipse cx="337" cy="795" rx="43" ry="65" transform="rotate(5 337 795)"/><ellipse cx="337" cy="795" rx="12" ry="18"/><path d="m337 730 0 47m-41-5 30 17m-20 55 25-32m42 20-27-22m28-55-28 28"/><path d="M610 768c-51-7-92 44-93 109s33 116 84 118l46-11c47-15 67-69 62-124s-38-97-99-92Z"/><ellipse cx="598" cy="881" rx="68" ry="98" transform="rotate(5 598 881)"/><ellipse cx="598" cy="881" rx="45" ry="67" transform="rotate(5 598 881)"/><ellipse cx="598" cy="881" rx="13" ry="18"/><path d="M598 814v49m-43-5 31 17m-21 57 26-34m44 22-28-25m30-57-29 30"/>
+<g stroke-width="4"><path d="m306 708 36-10m-57 31 34-10m-48 36 29-9m-35 39 27-8m-25 39 27-8m-17 36 27-8m-9 32 28-8m-5 27 29-8m22 4 26-9m12-18 22-8m9-25 19-8m-2-27 18-7m-1-29 16-6m-5-29 14-5"/><path d="m566 791 36-10m-59 33 35-10m-49 37 30-9m-36 40 28-8m-25 40 28-8m-17 37 28-8m-9 33 29-8m-5 27 30-8m23 4 27-9m13-19 23-8m9-26 20-8m-2-28 19-7m-1-30 17-6m-5-30 15-5"/></g></g>
+<!-- notebook construction accents -->
+<g stroke-width="2.5" opacity=".55"><path d="m286 609 365-81 315 141m-658 35 299 145 344-83" stroke-dasharray="9 12"/><path d="m239 928 147-37m143 127 150-38m115-64 130-34"/><path d="m785 413 9-27m32 25 18-24m23 33 26-14"/></g>
+</g></svg>
