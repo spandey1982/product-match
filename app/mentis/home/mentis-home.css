@@ -336,6 +336,8 @@
 .mh-trust-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .mh-trust-list li { background: var(--card); border: 2px solid var(--ink); border-radius: 14px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
 .mh-trust-list span:last-child { font-size: 0.88rem; color: var(--ink-2); }
+.mh-guide-ph-img { display: block; width: 112px; height: auto; margin: 0 auto 14px; }
+@media (max-width: 900px) { .mh-guide-ph-img { width: 96px; } }
 .mh-guide-ph { border: 2px dashed var(--ink); border-radius: 18px; padding: 24px; background: color-mix(in srgb, var(--white) 50%, transparent); }
 .mh-hand-big { font-family: var(--hand); font-size: 2rem; margin: 0 0 6px; color: var(--violet-d); }
 @media (max-width: 900px) { .mh-trust { grid-template-columns: 1fr; } .mh-trust-list { grid-template-columns: 1fr; } }

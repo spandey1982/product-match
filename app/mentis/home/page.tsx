@@ -413,6 +413,13 @@ export default function MentisHomePage() {
                 ))}
               </ul>
               <div className="mh-guide-ph" role="note">
+                <Image
+                  src="/mentis/home/A-20-profile-slot.webp"
+                  alt=""
+                  width={242}
+                  height={300}
+                  className="mh-guide-ph-img"
+                />
                 <p className="mh-hand-big">Guide profiles</p>
                 <p>
                   Profiles will appear here only when real, verified guides exist. We won&apos;t show illustrative
