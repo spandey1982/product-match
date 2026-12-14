@@ -263,14 +263,14 @@ export default function MentisHomePage() {
                   equipment from the session goes back, unless a specific purchase arrangement applies.
                 </p>
               </div>
-              <div className="mh-buy-new" aria-hidden="true">
-                <svg viewBox="0 0 160 120">
-                  <rect x="20" y="30" width="120" height="76" rx="8" fill="var(--white)" stroke="var(--ink)" strokeWidth="3" />
-                  <path d="M20 54 H140" stroke="var(--ink)" strokeWidth="3" />
-                  <text x="80" y="88" textAnchor="middle" fontSize="16" fill="var(--violet)" className="mh-hand">
-                    yours
-                  </text>
-                </svg>
+              <div className="mh-buy-new">
+                <Image
+                  src="/mentis/home/A-16-takehome-box.webp"
+                  alt="Illustration of a possible take-home kit box: a cream box with a violet band, a Mentis seal and a star tag, its lid lifted a little to show a wheel, a sensor and an LED peeking out."
+                  width={640}
+                  height={640}
+                  sizes="(max-width: 900px) 60vw, 240px"
+                />
               </div>
               <div className="mh-buy-cta">
                 <EnquireLink topic="kit" className="mh-btn mh-btn-ghost">

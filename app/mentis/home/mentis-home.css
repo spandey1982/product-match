@@ -268,7 +268,7 @@
 .mh-kit-points { padding-left: 20px; margin: 8px 0 0; }
 .mh-kit-points li { margin-bottom: 4px; }
 .mh-buy { margin-top: 56px; display: grid; grid-template-columns: 1.3fr 0.6fr 1fr; gap: 28px; align-items: center; background: var(--card); border: 2px solid var(--ink); border-radius: 22px; padding: 28px; box-shadow: 6px 6px 0 var(--ink); }
-.mh-buy-new svg { width: 100%; max-width: 160px; }
+.mh-buy-new img { display: block; width: 100%; height: auto; max-width: 240px; margin: 0 auto; }
 .mh-js .mh-buy-new { transform: scale(0.85); transition: transform 0.8s ease 0.3s; }
 .mh-js .mh-buy.is-in .mh-buy-new { transform: scale(1); }
 @media (max-width: 900px) {
