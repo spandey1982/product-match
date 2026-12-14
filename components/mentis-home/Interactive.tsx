@@ -135,11 +135,31 @@ export function Services() {
 
 /* ---------------- Adventures: tap to see it behave ---------------- */
 
+// Adventures with commissioned art: a REST picture and an ACTIVE picture that
+// are crossfaded by the card's `is-on` class. The rest image carries the alt
+// text; the active image is decorative because `.mh-demo` announces the change
+// in words. Adventures not listed here keep their code-drawn SVG.
+const ADVENTURE_IMAGES: Partial<Record<Adventure["id"], { rest: string; on: string; alt: string }>> = {
+  house: {
+    rest: "/mentis/home/adventures/A-08-house-rest.webp",
+    on: "/mentis/home/adventures/A-08-house-on.webp",
+    alt: "Illustration of a child-built cardboard house with a violet door, a lamp on the roof, a row of lights and a distance sensor above the door.",
+  },
+};
+
 function AdventureCard({ a }: { a: Adventure }) {
   const [on, setOn] = useState(false);
+  const art = ADVENTURE_IMAGES[a.id];
   return (
     <li className={`mh-adv-card ${on ? "is-on" : ""}`}>
-      <AdventureArt id={a.id} />
+      {art ? (
+        <div className="mh-adv-img">
+          <Image src={art.rest} alt={art.alt} width={480} height={360} sizes="226px" className="mh-adv-img-rest" />
+          <Image src={art.on} alt="" aria-hidden="true" width={480} height={360} sizes="226px" className="mh-adv-img-on" />
+        </div>
+      ) : (
+        <AdventureArt id={a.id} />
+      )}
       <h3 className="mh-h3">{a.title}</h3>
       <ul className="mh-tags" aria-label="Skills">
         {a.tags.map((t) => (
