@@ -66,6 +66,11 @@ const ADVENTURE_IMAGES: Partial<Record<AdventureId, { rest: string; on: string; 
     on: "/mentis/home/adventures/A-08-house-on.webp",
     alt: "Illustration of a child-built cardboard house with a violet door, a lamp on the roof, a row of lights and a distance sensor above the door.",
   },
+  game: {
+    rest: "/mentis/home/adventures/A-12-game-rest-v4.webp",
+    on: "/mentis/home/adventures/A-12-game-on-v4.webp",
+    alt: "Illustration of a small homemade reaction-timer toy made of blue craft paper, with a row of score dots, three round lights and two push buttons.",
+  },
   plant: {
     rest: "/mentis/home/adventures/A-11-plant-rest.webp",
     on: "/mentis/home/adventures/A-11-plant-on.webp",
