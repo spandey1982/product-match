@@ -66,6 +66,11 @@ const ADVENTURE_IMAGES: Partial<Record<AdventureId, { rest: string; on: string; 
     on: "/mentis/home/adventures/A-08-house-on.webp",
     alt: "Illustration of a child-built cardboard house with a violet door, a lamp on the roof, a row of lights and a distance sensor above the door.",
   },
+  vault: {
+    rest: "/mentis/home/adventures/A-10-vault-rest.webp",
+    on: "/mentis/home/adventures/A-10-vault-on.webp",
+    alt: "Illustration of a child-built treasure chest with an amber lid, a motor lock, a four-button pad with shapes, and a card of clue shapes lying beside it.",
+  },
   pet: {
     rest: "/mentis/home/adventures/A-09-pet-rest.webp",
     on: "/mentis/home/adventures/A-09-pet-on.webp",
