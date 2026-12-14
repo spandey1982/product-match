@@ -341,11 +341,12 @@
 @media (max-width: 900px) { .mh-trust { grid-template-columns: 1fr; } .mh-trust-list { grid-template-columns: 1fr; } }
 
 /* ---- stairs ---- */
-.mh-stairs { list-style: none; margin: 32px 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; align-items: end; min-height: 280px; }
-.mh-stairs li { display: flex; flex-direction: column; gap: 4px; padding: 16px; background: var(--card); border: 2px solid var(--ink); border-radius: 14px; min-height: calc(110px + var(--lvl) * 36px); justify-content: flex-end; }
+.mh-stairs { list-style: none; margin: 32px 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; align-items: end; min-height: 350px; }
+.mh-stairs li { display: flex; flex-direction: column; gap: 4px; padding: 16px; background: var(--card); border: 2px solid var(--ink); border-radius: 14px; min-height: calc(190px + var(--lvl) * 40px); justify-content: flex-end; }
 .mh-stairs li:nth-child(1) { background: var(--white); }
 .mh-stairs li:nth-child(3) { background: var(--lilac); }
 .mh-stairs li:nth-child(5) { background: var(--butter); }
+.mh-stair-icon { width: 56px; height: 56px; flex: none; margin-bottom: 6px; }
 .mh-stairs span { font-size: 0.85rem; color: var(--ink-2); }
 @media (max-width: 900px) {
   .mh-stairs { grid-template-columns: 1fr; min-height: 0; }

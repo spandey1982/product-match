@@ -436,6 +436,7 @@ export default function MentisHomePage() {
             <ol className="mh-stairs" aria-label="Illustrative guide pathway">
               {CAREER_PATH.map((c, i) => (
                 <li key={c.title} style={{ ["--lvl" as string]: i }} data-reveal>
+                  <Image src={c.icon} alt="" width={56} height={56} className="mh-stair-icon" />
                   <strong>{c.title}</strong>
                   <span>{c.line}</span>
                 </li>

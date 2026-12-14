@@ -451,11 +451,11 @@ export const TRUST_MEASURES: TrustMeasure[] = [
 /* ---------------- 14. Careers ---------------- */
 
 export const CAREER_PATH = [
-  { title: "Kit Associate", line: "Prepares, packs and returns kits." },
-  { title: "Creative Facilitator", line: "Leads hands-on sessions." },
-  { title: "Advanced Invention Guide", line: "Guides robotics, electronics and AI-assisted builds." },
-  { title: "Specialist", line: "Deep expertise in a subject or craft." },
-  { title: "Lead Mentor", line: "Trains and supports other guides." },
+  { title: "Kit Associate", line: "Prepares, packs and returns kits.", icon: "/mentis/home/A-21-1.webp" },
+  { title: "Creative Facilitator", line: "Leads hands-on sessions.", icon: "/mentis/home/A-21-2.webp" },
+  { title: "Advanced Invention Guide", line: "Guides robotics, electronics and AI-assisted builds.", icon: "/mentis/home/A-21-3.webp" },
+  { title: "Specialist", line: "Deep expertise in a subject or craft.", icon: "/mentis/home/A-21-4.webp" },
+  { title: "Lead Mentor", line: "Trains and supports other guides.", icon: "/mentis/home/A-21-5.webp" },
 ];
 
 export const CAREER_NOTE =
