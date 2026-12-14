@@ -66,6 +66,11 @@ const ADVENTURE_IMAGES: Partial<Record<AdventureId, { rest: string; on: string; 
     on: "/mentis/home/adventures/A-08-house-on.webp",
     alt: "Illustration of a child-built cardboard house with a violet door, a lamp on the roof, a row of lights and a distance sensor above the door.",
   },
+  plant: {
+    rest: "/mentis/home/adventures/A-11-plant-rest.webp",
+    on: "/mentis/home/adventures/A-11-plant-on.webp",
+    alt: "Illustration of a potted plant with a soil sensor, wires to a small cardboard stand with three indicator lights, and a watering can beside the pot.",
+  },
   vault: {
     rest: "/mentis/home/adventures/A-10-vault-rest.webp",
     on: "/mentis/home/adventures/A-10-vault-on.webp",
