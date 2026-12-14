@@ -13,6 +13,7 @@ import {
   FAQS,
   FUTURE_CATEGORIES,
   HOW_STEPS,
+  KIT_STATES,
   SITE,
   SKILLS_LINE,
   TRUST_MEASURES,
@@ -242,6 +243,16 @@ export default function MentisHomePage() {
               Pricing isn&apos;t set. When it is, it&apos;s expected to cover things like the guide&apos;s time,
               access to equipment, logistics and consumables. We won&apos;t claim it is always cheaper than buying.
             </p>
+            <ol className="mh-kitstates">
+              {KIT_STATES.map((k, i) => (
+                <li key={k.id} data-reveal style={{ ["--d" as string]: `${i * 120}ms` }}>
+                  <Image src={k.file} alt={k.alt} width={640} height={640} sizes="(max-width: 860px) 46vw, 260px" />
+                  <p className="mh-kitstate-cap">
+                    <span className="mh-step-no">{i + 1}</span> {k.caption}
+                  </p>
+                </li>
+              ))}
+            </ol>
             <ModularKit />
             <div className="mh-buy" data-reveal>
               <div className="mh-buy-open">

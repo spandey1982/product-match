@@ -326,3 +326,26 @@ One hand-inked outline in dark navy #1E1A33, medium weight, slightly uneven, rou
 
 ## Checks I run on delivery
 Camera, tub position and scrap identical across the four cells (overlay test); the five parts are the same designs in cell 2 and the right ones are missing in cell 3; rover has four wheels and two eyes and is consistent with A-01; latches match the state (fastened/open); star sticker only in cell 4; exactly one violet accent beyond the tape and the tub; no text; clean alpha edge on cream and paper; each sliced file under ~100 KB at 900 px.
+
+## A-06 verdict: accepted and live (2026-12-14)
+Content passes every story check: cell 1 closed with fastened latches; cell 2 open with all five parts in the right compartments (controller, sensor, motor+yellow wheel; button pad, LED strip with one coral dot); cell 3 compartments empty except the button pad and three screws, the purple rover (4 wheels, 2 eyes, coral LED) and a screwdriver beside; cell 4 closed with an amber star sticker. No text, no people, A-03 ink-and-wash family, clean alpha. Not met: identical camera, tub size and scrap shape across cells (each cell has its own scrap and a slightly different tub size and angle), plus the sensor body is blue not purple. Accepted because the strip shows four separate cards side by side (no in-place swapping), so the drift reads as natural variation. Live as `public/mentis/home/A-06-{1-arrives,2-opens,3-builds,4-returns}.webp` (640 px, 74 to 93 KB), a four-across strip (two by two on phones) in the Kit section above the modular-kit demo, captions as real HTML text ("It arrives / It opens / They build / It goes back"), data in `KIT_STATES` in `lib/mentis-home/content.ts`.
+
+---
+
+# A-16 ask: take-home kit box ("Try before you buy")
+
+Page claim (Kit section, `.mh-buy`): "Loved making it? Make it yours. After an experience your child loves, a fresh take-home kit could be ordered separately. The equipment from the session goes back." Tagged Planned; there is no kit shop. The picture replaces the small code-drawn "yours" box at the centre of that block and must look different from the rental tub (white, new, sealed) so the page never suggests the session tub is kept.
+
+One image, 1:1, PNG with alpha, sliced and resized by me to 640 px, about 90 KB. Same ink-and-wash family and the same torn scrap and violet tape as A-06. Attach `A-06` (the sheet) and `A-03-03-base-v2.webp` as references. The caption ("yours") stays real HTML text in the hand font.
+
+## Precision map
+CAMERA: the same as A-06 cell 1: three-quarter view from the front-left, 30 degrees above; box centred, occupying about 55% of the width. SCRAP: one torn cream/sand paper scrap and one violet washi-tape strip on the top-right corner, as A-06.
+THE BOX: a new, sealed gift-style kit box, flat lid, white (clean #FFFFFF wash with a faint paper grain, outlined in navy ink), the same proportions as the rental tub but with NO latches, NO handle and NO see-through plastic. One band of violet (#A98AD8 wash, about one fifth of the lid width) runs across the lid from back to front and down the front face, like a ribbon or sleeve. A small blank cream paper tag, tied to the band with a short string, lies on the lid beside the band, with nothing written on it. Nothing inside is visible; the box is closed and sealed.
+EXTRAS: none. No rover, no screws, no star sticker, no screwdriver, no hands, no people.
+NO text, numbers, logos or prices anywhere, including on the tag.
+
+## Prompt (paste with the A-06 sheet and A-03-03-base-v2.webp attached)
+"Using the attached images as the exact style reference (hand-inked dark navy outline, flat watercolour washes with faint paper grain, objects on an irregular torn cream/sand paper scrap with a strip of violet washi tape on the top-right corner, and the same three-quarter camera from the front-left, 30 degrees above, as the first cell of the attached sheet), create ONE 1024x1024 transparent image: a brand-new, sealed, closed white take-home kit box with a flat lid, the same rectangular proportions as the purple tub in the sheet, with no latches, no handle and no see-through plastic. A single violet band wraps across the lid from back to front and down the front face like a ribbon. A small blank cream paper tag is tied to the band with a short string and lies on the lid. The box sits centred on the paper scrap and fills about 55% of the width. No text, numbers, logos or prices on anything, no other objects, no people or hands, no glow, no shadow outside the paper scrap."
+
+## Checks I run on delivery
+White box clearly different from the purple rental tub; sealed (no latches or contents); violet band and blank tag present; same camera and scrap family as A-06; no text on the tag or box; exactly one violet accent beyond the tape (the band); clean alpha edge; under 90 KB at 640 px. Wiring: replaces the SVG in `.mh-buy-new` and keeps the "Planned" tag and the "enquiry, not a purchase" note.

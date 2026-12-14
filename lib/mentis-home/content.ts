@@ -347,6 +347,14 @@ export const KIT_BUILDS = [
   { id: "game", label: "Challenge machine" },
 ] as const;
 
+/** A-06: the kit's four states, in order. Pictures live in public/mentis/home/A-06-*.webp. */
+export const KIT_STATES = [
+  { id: "arrives", caption: "It arrives", file: "/mentis/home/A-06-1-arrives.webp", alt: "A closed purple kit box with two fastened latches on a paper scrap." },
+  { id: "opens", caption: "It opens", file: "/mentis/home/A-06-2-opens.webp", alt: "The same kit open, with a controller, sensor, motor, buttons and lights in separate foam compartments." },
+  { id: "builds", caption: "They build", file: "/mentis/home/A-06-3-builds.webp", alt: "The open kit with most parts gone from the compartments, and a finished purple rover with a lit light beside it." },
+  { id: "returns", caption: "It goes back", file: "/mentis/home/A-06-4-returns.webp", alt: "The kit closed again with a small star sticker on the lid, ready to go back." },
+] as const;
+
 export const KIT_POINTS = [
   "Access without upfront purchase",
   "Try different activities",
