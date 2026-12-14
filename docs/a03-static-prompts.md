@@ -349,3 +349,27 @@ NO text, numbers, logos or prices anywhere, including on the tag.
 
 ## Checks I run on delivery
 White box clearly different from the purple rental tub; sealed (no latches or contents); violet band and blank tag present; same camera and scrap family as A-06; no text on the tag or box; exactly one violet accent beyond the tape (the band); clean alpha edge; under 90 KB at 640 px. Wiring: replaces the SVG in `.mh-buy-new` and keeps the "Planned" tag and the "enquiry, not a purchase" note.
+
+## A-16 round 1 verdict: rejected on story (2026-12-14)
+Matches the spec literally (white closed box, violet band, blank tag, A-06 scrap and camera, clean) but fails the purpose: it is a generic gift box. Nothing says Mentis, nothing says "kit / build", and a sealed closed box carries no anticipation. Fix by giving the picture three jobs: IDENTITY (a blank round seal on the lid where I composite the real `logo.svg`, because an image model cannot reproduce the logo faithfully), KIT (A-06 parts peeking out: yellow wheel, two round silver sensor eyes, coral LED dot), ANTICIPATION (lid lifted a crack at the back with warm light spilling out, parts just rising, tiny spark marks, hand-drawn star on the tag).
+
+# A-16 ask, round 2: the box that makes a child want to open it
+
+Same slot, same 1:1 PNG with alpha, sliced to 640 px, about 90 KB. Attach the A-06 sheet, `A-03-03-base-v2.webp` and your round 1 box as references. It must still look different from the purple rental tub: cream/white, no latches, no handle, no see-through plastic.
+
+## Precision map
+CAMERA: as A-06 cell 1 (three-quarter from front-left, 30 degrees above); box centred, about 55% of the width, with headroom above for the rising parts. SCRAP and washi tape: as before.
+THE BOX: the round 1 box (cream/white, one violet band across the lid and down the front, rounded corners). Changes:
+1. The lid is lifted a crack at the BACK edge, about 12 degrees, hinged at the front, so a thin warm amber (#F5B84C wash) glow seam shows along the back opening. Nothing else of the interior is visible.
+2. Three small parts rise just out of the gap, each partly above the lid edge, never fully out: a yellow wheel with a dark hub (left), a pair of round silver sensor eyes on a small body (centre), a tiny coral LED dot on a short strip (right). They are the same designs as in the A-06 sheet. Keep them modest: they hint, they do not spill.
+3. On the lid, front-left of the band, a flat round cream seal, about one sixth of the lid width, completely BLANK (no mark, no text, no emblem). I will place the real Mentis logo on it myself.
+4. The tag tied to the band stays, still with no writing, but with one small hand-drawn amber star in the middle of it.
+5. Two or three short ink "spark" ticks above the rising parts, and about five tiny confetti dots in amber, coral and teal near the gap. Nothing else.
+OBJECT STATE = STORY STATE: sealed but eager. Band intact and tied, tag attached, lid lifted only by the push from inside. No hands, no people, no rover, no screwdriver, no star sticker on the lid.
+NO text, numbers, logos, letters or prices anywhere, no glow outside the seam, no shadow outside the scrap.
+
+## Prompt (paste with the three references attached)
+"Using the attached images as the exact style reference (hand-inked dark navy outline, flat watercolour washes with faint paper grain, irregular torn cream/sand paper scrap with a strip of violet washi tape on the top-right corner, three-quarter camera from the front-left, 30 degrees above), redraw the attached round 1 cream box as ONE 1024x1024 transparent image with these changes only: the lid is lifted about 12 degrees at the back edge, hinged at the front, with a thin warm amber light seam along the gap; three small parts rise partly out of the gap, a yellow wheel with a dark hub on the left, a pair of round silver sensor eyes on a small body in the centre, and a tiny coral LED dot on a short strip on the right, drawn like the parts in the attached A-06 sheet; a flat round cream seal, one sixth of the lid width, completely blank, sits on the lid front-left of the violet band; the paper tag tied to the band carries one small hand-drawn amber star and no writing; two or three short ink spark ticks above the rising parts and about five tiny confetti dots in amber, coral and teal near the gap. Keep the violet band, the box proportions, the camera and the paper scrap exactly as in round 1. No text, letters, numbers, logos or prices, no people or hands, no other objects, no glow outside the seam, no shadow outside the paper scrap."
+
+## Checks I run on delivery
+Reads as a Mentis kit and not a generic gift (A-06 parts recognisable, blank seal ready for the logo); lid lift and amber seam present; exactly three parts, each partly inside the box; band, tag and star present, tag still unwritten; still clearly not the purple rental tub; no text anywhere; clean alpha; under 90 KB at 640 px. Wiring: composite `public/mentis/logo.svg` onto the seal with a squash to match the lid perspective (sharp), replace the SVG in `.mh-buy-new`, keep the "Planned" tag and the "enquiry, not a purchase" note.
