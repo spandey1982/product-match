@@ -452,10 +452,10 @@ export const TRUST_MEASURES: TrustMeasure[] = [
 
 export const CAREER_PATH = [
   { title: "Kit Associate", line: "Prepares, packs and returns kits.", icon: "/mentis/home/A-21-1.webp" },
-  { title: "Creative Facilitator", line: "Leads hands-on sessions.", icon: "/mentis/home/A-21-2.webp" },
+  { title: "Creative Facilitator", line: "Leads hands-on sessions.", icon: "/mentis/home/A-21-2-v2.webp" },
   { title: "Advanced Invention Guide", line: "Guides robotics, electronics and AI-assisted builds.", icon: "/mentis/home/A-21-3.webp" },
-  { title: "Specialist", line: "Deep expertise in a subject or craft.", icon: "/mentis/home/A-21-4.webp" },
-  { title: "Lead Mentor", line: "Trains and supports other guides.", icon: "/mentis/home/A-21-5.webp" },
+  { title: "Specialist", line: "Deep expertise in a subject or craft.", icon: "/mentis/home/A-21-4-v2.webp" },
+  { title: "Lead Mentor", line: "Trains and supports other guides.", icon: "/mentis/home/A-21-5-v2.webp" },
 ];
 
 export const CAREER_NOTE =
