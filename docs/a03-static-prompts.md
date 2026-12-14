@@ -526,3 +526,55 @@ Delivery: ONE photograph, 4:5 portrait, 1200x1500, no alpha; I resize to 480x600
 
 ## Checks I run on delivery
 No face visible; child's right hand with exactly five fingers, index extended and the rest curled, pointing and NOT touching; child's left hand on the table; one continuous arm per person; guide hand on the trackpad only; robot facing the child with raised arm, four wheels, two eyes, lit LED; laptop screen not visible and no readable text anywhere; no stray parts or tools; light and colour match A-01; no stock-photo look. Wiring: add an `<Image>` in `.mh-ai-col` column 2 under the "Simplified and illustrative." note with the caption "Illustrative image, not a real family or guide.", about 240 px wide, with alt text describing what is shown, then check the dark section at desktop and 390 px.
+
+---
+
+# Adventures (A-08 to A-12): method, state table and the A-08 ask
+
+## What exists today
+`AdventureArt` in `components/mentis-home/art.tsx` draws five code SVGs (house, pet, vault, plant, game; viewBox 200x150). `AdventureCard` in `Interactive.tsx` flips `is-on` on "See how it behaves" and CSS animates the parts, while the `.mh-demo` line (aria-live) prints the one-sentence demo from `ADVENTURES` in `content.ts`. The click-to-see-it-behave interaction is a promise on the page, so a single static picture per adventure would break it. The commissioned art therefore has to supply TWO STATES per adventure that I can swap.
+
+## Method change from the original plan (and why)
+The original asset table asked for 3 to 5 separate transparent layers per adventure (shell, door closed, door open, lamp off, lamp on). Do not do that. A-06 showed that separately generated images drift in camera, scale and scrap shape; stacked layers would visibly jitter. Instead:
+1. STEP 1: generate the REST state as one finished picture.
+2. STEP 2: send that same picture back to ChatGPT as an EDIT ("change only X, keep everything else identical"), the method that worked for the A-01 and A-05 edits. The result is the ACTIVE state.
+3. I verify by differencing the two: everything outside the intended region should match, and I register them on the paper scrap's alpha bounding box before swapping. If drift is more than a few pixels after registration, ask for a re-edit.
+The page then crossfades the two images (`is-on` toggles opacity; no transition under `prefers-reduced-motion`). The rest image carries the alt text; the active image is decorative because the `.mh-demo` line already announces the change in words.
+
+## Common rules for all five (the page-wide rules plus the PRECISION CHECKLIST)
+STYLE AND SIZE: A-06 ink-and-wash family on the same torn cream/sand scrap with the same violet washi tape on the top-right corner; ONE 1024x768 (4:3) transparent PNG per state; I resize to 600x450 WebP, about 40 KB each. The kit parts must be the A-06 designs: a small dark controller board, an ultrasonic sensor on a blue body with two round silver eyes, a motor block with a yellow wheel, a four-button pad, an LED strip with three dots. The same five parts reused in every adventure is the page's point ("one kit, five inventions"). NEVER show people with faces; no text, numbers or logos; no screens; no glow outside the small named lit parts; no price or purchase cues. Child-built feel: cardboard, craft paper, tape, visible simple joins, nothing slick.
+WIRING (one adventure at a time, each verified before the next): `AdventureArt` renders the two images when the adventure has them, otherwise keeps the code SVG, so the page is never half-broken.
+
+## State table
+| Adventure | REST (step 1) | ACTIVE (step 2, edit of rest) | Demo line it must match |
+|---|---|---|---|
+| A-08 House | door closed, lamp off, LED dots pale, nobody at the door | door open, lamp lit, one coral LED lit, a paper cut-out visitor at the door | "A sensor notices someone approaching. The light comes on and the door swings open." |
+| A-09 Robot pet | arm lowered, eyes open, LED dim | arm raised mid-wave, eyes as happy arcs, LED lit, two short motion ticks by the hand | "Something comes near. The pet blinks twice and waves." |
+| A-10 Vault | lid closed, button pad unlit | lid lifted a crack with a warm seam, three gems peeking, buttons lit | "The right sequence is entered. The lock turns and the lid lifts." |
+| A-11 Plant | green indicator, plant upright, dark soil | amber indicator, paler dry soil, leaves slightly drooped | "The soil dries out. The indicator changes from green to amber." |
+| A-12 Challenge machine | LEDs off, score pips unlit | three LEDs lit in a row, score pips lit, one button pressed | "A button is pressed in time. The lights race along and the score lights up." |
+A-18 (the robot-pet loop video) is deferred until A-09 is accepted, because it is built from the A-09 pet.
+
+---
+
+# A-08 ask: the house that knows you're home
+
+Attach the A-06 sheet (ink line, scrap, tape, the five parts) and `A-03-03-base-v2.webp`.
+
+## STEP 1: REST state
+PRECISION MAP
+CAMERA: three-quarter view from the front-left, 30 degrees above, as A-06 cell 1; the house centred, about 60% of the width, leaving room at its front-right for the visitor later.
+THE HOUSE: a child-built cardboard model house: cream card walls with a visible tape seam, a flat-pitched coral roof, one window on the left wall with a plain cream card shutter, and ONE violet door in the front wall, closed. The door is hinged on its LEFT edge as seen from the camera, with a small yellow motor block mounted just inside the hinge side, a short yellow lever arm joining it to the door. The ultrasonic sensor (blue body, two round silver eyes) is fixed on the wall directly above the door, eyes facing out toward the camera.
+LAMP AND LEDS: a small round lamp bulb on the roof peak, OFF: pale grey glass, no light. A three-dot LED strip along the roof's front edge, all three dots pale cream (OFF).
+THE SCRAP: one torn cream/sand paper scrap behind the house with one violet washi-tape strip on its top-right corner. Nothing else on the scrap. NO visitor, no figure, no hands.
+COUNTS: one house, one door, one window, one sensor with two eyes, one motor block with one lever arm, one lamp, three LED dots.
+STATE = STORY STATE: the house is waiting: door shut, lamp dark, LEDs dark.
+NEGATIVES: no text or numbers, no people or faces, no glow, no shadow outside the scrap, no extra parts.
+
+PROMPT (step 1): "Using the attached images as the exact style reference (hand-inked dark navy outline, flat watercolour washes with faint paper grain, objects on an irregular torn cream/sand paper scrap with a strip of violet washi tape on the top-right corner, three-quarter camera from the front-left, 30 degrees above), create ONE 1024x768 transparent image: a child-built cardboard model house centred on the scrap, about 60% of the width, with cream card walls and a visible tape seam, a coral roof, one window on the left wall with a plain cream shutter, and one violet door in the front wall, closed, hinged on its left edge as seen from the camera, with a small yellow motor block just inside the hinge side joined to the door by a short yellow lever arm; an ultrasonic sensor with a blue body and two round silver eyes fixed on the wall directly above the door, eyes facing the camera; a small round lamp bulb on the roof peak, off, pale grey; a strip of three round LED dots along the roof's front edge, all pale cream, off. Nothing else on the scrap, no people, no hands. No text, numbers or logos, no glow, no shadow outside the paper scrap."
+
+## STEP 2: ACTIVE state (send the accepted step 1 image back as an edit)
+PROMPT (step 2): "Edit the attached image. Change ONLY these things: (1) the violet door is now open, swung outward toward the camera about 70 degrees on its left-edge hinge, with the yellow lever arm extended, and a warm amber (#F5B84C) wash on the inside of the doorway; (2) the roof lamp is now lit: amber glass with three short ink ticks around it; (3) the middle LED dot on the roof edge is now coral and lit, the other two stay pale; (4) a small flat paper cut-out visitor, a simple faceless cream-and-teal figure on a small stand about one third of the door's height, stands on the scrap in front of the closed-door position, a little to the right of the door, facing the house. Keep everything else exactly identical: the house position and size, the walls, roof, window, sensor, tape seam, the paper scrap and tape, the camera, the line weight. No text, no extra parts, no glow beyond the lamp and the doorway."
+
+## Checks I run on delivery
+Step 1: house centred, one closed door hinged left, lamp and LEDs off, sensor above the door, nobody present, no text. Step 2: differencing against step 1 shows changes only at the door, the lamp, the middle LED and the visitor; paper scrap and tape registered to the same pixels (within 4 px); the visitor faceless; door hinge side consistent; lamp has exactly three ticks; no new parts. Both: A-06 family, clean alpha, about 40 KB each at 600x450. Wiring: `A-08-house-rest.webp` and `A-08-house-on.webp` in `public/mentis/home/adventures/`, a crossfade in the card, the code SVG kept for the four adventures that do not have images yet.
