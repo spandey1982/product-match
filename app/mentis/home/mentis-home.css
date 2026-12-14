@@ -207,7 +207,7 @@
 .mh-svc-tag { font-family: var(--serif); font-weight: 700; font-size: 1.7rem; line-height: 1.1; color: var(--em); margin: 0 0 8px; }
 .mh-svc-body { margin: 0 0 10px; }
 .mh-svc-facts { padding-left: 18px; margin: 0 0 16px; font-size: 0.92rem; color: var(--ink-2); }
-.mh-svc-art { width: 100%; height: auto; }
+.mh-svc-art { display: block; width: 100%; height: auto; }
 @media (max-width: 900px) {
   .mh-svc { grid-template-columns: 1fr; }
   .mh-svc-tabs { flex-direction: row; overflow-x: auto; padding-bottom: 6px; }

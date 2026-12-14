@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useState } from "react";
 import {
   ADVENTURES,
@@ -41,43 +42,37 @@ export function WordCycle({ words, ms = 2600 }: { words: string[]; ms?: number }
 
 /* ---------------- Services selector ---------------- */
 
+const SERVICE_ART: Record<string, { file: string; alt: string }> = {
+  kit: {
+    file: "/mentis/home/A-07-kit.webp",
+    alt: "Illustration of a closed purple kit tub on a doormat with a tag, and two dashed arrows showing it arriving and leaving.",
+  },
+  guided: {
+    file: "/mentis/home/A-07-guided.webp",
+    alt: "Illustration of a child tightening a wheel on a small purple rover while a guide sits beside them, watching, next to an open kit tub.",
+  },
+  academic: {
+    file: "/mentis/home/A-07-academic.webp",
+    alt: "Illustration of an open book and a notebook with an unfinished plant drawing, a pencil, a ruler and an eraser.",
+  },
+  care: {
+    file: "/mentis/home/A-07-care.webp",
+    alt: "Dashed outline of a house, drawn as an idea that is not built yet.",
+  },
+};
+
 function ServiceArt({ id }: { id: string }) {
-  const ink = "var(--ink)";
-  const s = { stroke: ink, strokeWidth: 3, strokeLinecap: "round", strokeLinejoin: "round" } as const;
+  const art = SERVICE_ART[id];
+  if (!art) return null;
   return (
-    <svg viewBox="0 0 240 160" aria-hidden="true" focusable="false" className="mh-svc-art">
-      {id === "kit" && (
-        <>
-          <rect x="50" y="70" width="140" height="64" rx="8" fill="var(--violet-l)" {...s} />
-          <path d="M50 70 L66 40 H174 L190 70" fill="var(--lilac)" {...s} />
-          <path d="M100 100 h40" stroke="var(--white)" strokeWidth="4" strokeLinecap="round" />
-          <circle cx="205" cy="40" r="14" fill="var(--butter)" {...s} />
-          <path d="M205 32 v8 l5 4" {...s} fill="none" />
-        </>
-      )}
-      {id === "guided" && (
-        <>
-          <rect x="30" y="100" width="100" height="40" rx="6" fill="var(--violet-l)" {...s} />
-          <circle cx="170" cy="60" r="20" fill="#c98f6a" {...s} />
-          <path d="M140 140 v-30 a30 30 0 0 1 60 0 v30 z" fill="var(--violet)" {...s} />
-          <circle cx="86" cy="70" r="16" fill="#e6b08a" {...s} />
-          <path d="M62 100 v-6 a24 24 0 0 1 48 0 v6" fill="var(--amber)" {...s} />
-        </>
-      )}
-      {id === "academic" && (
-        <>
-          <path d="M120 40 q-40 -14 -76 0 v82 q36 -14 76 0 z M120 40 q40 -14 76 0 v82 q-36 -14 -76 0 z" fill="var(--white)" {...s} />
-          <path d="M60 66 h44 M60 82 h44 M136 66 h44 M136 82 h44" stroke={ink} strokeWidth="2.5" strokeLinecap="round" />
-          <path d="M170 112 l20 -30 8 5 -20 30 -10 2 z" fill="var(--amber)" {...s} />
-        </>
-      )}
-      {id === "care" && (
-        <>
-          <path d="M40 80 L120 28 L200 80 V136 H40 z" fill="none" stroke={ink} strokeWidth="3" strokeDasharray="8 8" />
-          <rect x="100" y="94" width="40" height="42" rx="3" fill="none" stroke={ink} strokeWidth="3" strokeDasharray="6 6" />
-        </>
-      )}
-    </svg>
+    <Image
+      src={art.file}
+      alt={art.alt}
+      width={560}
+      height={420}
+      sizes="(max-width: 900px) 200px, 220px"
+      className="mh-svc-art"
+    />
   );
 }
 
