@@ -53,7 +53,38 @@ export function SpotScene({ scene }: { scene: Situation["scene"] }) {
 }
 
 /* ---------- Adventure demos: tap/press toggles `.is-on` on the wrapper ---------- */
-export function AdventureArt({ id }: { id: "house" | "pet" | "vault" | "plant" | "game" }) {
+
+// Adventures with commissioned art: a REST picture and an ACTIVE picture,
+// crossfaded by the wrapper's `.is-on` (card) or by the looping `.mh-ai.is-on`
+// (AI section). The rest image carries the alt text; the active image is
+// decorative because the card's `.mh-demo` line announces the change in words.
+// Adventures not listed here keep their code-drawn SVG. Add one at a time,
+// each verified (see docs/a03-static-prompts.md).
+const ADVENTURE_IMAGES: Partial<Record<AdventureId, { rest: string; on: string; alt: string }>> = {
+  house: {
+    rest: "/mentis/home/adventures/A-08-house-rest.webp",
+    on: "/mentis/home/adventures/A-08-house-on.webp",
+    alt: "Illustration of a child-built cardboard house with a violet door, a lamp on the roof, a row of lights and a distance sensor above the door.",
+  },
+  pet: {
+    rest: "/mentis/home/adventures/A-09-pet-rest.webp",
+    on: "/mentis/home/adventures/A-09-pet-on.webp",
+    alt: "Illustration of a small cardboard robot pet with big round eyes, a distance sensor on its belly and one arm that can wave.",
+  },
+};
+
+type AdventureId = "house" | "pet" | "vault" | "plant" | "game";
+
+export function AdventureArt({ id }: { id: AdventureId }) {
+  const img = ADVENTURE_IMAGES[id];
+  if (img) {
+    return (
+      <div className={`mh-adv-img mh-adv-img-${id}`}>
+        <Image src={img.rest} alt={img.alt} width={480} height={360} sizes="(max-width: 900px) 226px, 300px" className="mh-adv-img-rest" />
+        <Image src={img.on} alt="" aria-hidden="true" width={480} height={360} sizes="(max-width: 900px) 226px, 300px" className="mh-adv-img-on" />
+      </div>
+    );
+  }
   return (
     <svg viewBox="0 0 200 150" aria-hidden="true" focusable="false" className={`mh-adv mh-adv-${id}`}>
       {id === "house" && (

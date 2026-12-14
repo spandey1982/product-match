@@ -231,6 +231,11 @@
 .mh-adv-img-rest { opacity: 1; transition: none; }
 .mh-adv-card.is-on .mh-adv-img-rest { opacity: 0; transition: opacity 0s linear 0.3s; }
 @media (prefers-reduced-motion: reduce) { .mh-adv-img-on, .mh-adv-card.is-on .mh-adv-img-rest { transition: none; } }
+/* AI section, column 3: the same pet, looping rest -> waving while the section is on screen
+   (MotionRoot adds .is-on only when motion is allowed, so reduced-motion visitors see the rest picture). */
+.mh-ai-bot .mh-adv-img { width: min(100%, 300px); }
+.mh-ai.is-on .mh-ai-bot .mh-adv-img-on { animation: mh-pet-swap 3.6s ease-in-out infinite; }
+@keyframes mh-pet-swap { 0%, 28% { opacity: 0; } 38%, 78% { opacity: 1; } 88%, 100% { opacity: 0; } }
 .mh-tags { list-style: none; padding: 0; margin: 0 0 8px; display: flex; flex-wrap: wrap; gap: 6px; }
 .mh-tags li { font-size: 0.72rem; font-weight: 600; padding: 2px 10px; border-radius: 999px; background: var(--lilac); border: 1.5px solid var(--ink); }
 .mh-demo { min-height: 2.6em; font-style: italic; color: var(--violet-d) !important; }
