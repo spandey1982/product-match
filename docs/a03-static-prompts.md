@@ -850,3 +850,28 @@ Delivery problems (both mine to remember):
 3. Dev server: `_next/image` hung for 20 s at width 384 for the first two exports of these files (the scrambled-alpha versions), so the card showed blank. The final files respond at every width (256, 384, 640).
 Drift: the file came back 1446x1087 (normalised to 1448x1086). With the canvas normalised the unchanged regions (body, right side, top edge) differ by 22.0 at identity; the best fit is a 0.8 percent scale with an 8 px shift, giving 13.6, about the level of the earlier adventures, and that registration was applied. 9.2 percent of pixels changed, all at the lights, dots, button and tick marks.
 Live: `public/mentis/home/adventures/A-12-game-{rest,on}-v4.webp` (480x360, 29 and 30 KB), `game` entry in `ADVENTURE_IMAGES` in `components/mentis-home/art.tsx`. Checked on desktop and in a 390 px frame: no horizontal overflow, card laid out correctly, the swap works and the demo line shows. All five adventure cards now use commissioned art.
+
+---
+
+# A-18 ask: The Robot Pet Wave Loop (short looping video, image-to-video)
+
+Status: OPTIONAL polish. The AI section already shows the pet waving through the A-09 rest/active crossfade (3.6 s loop). A-18 only replaces that crossfade with real motion. If the result is not clearly better, skip it and keep the crossfade; nothing else depends on it. The page must stay honest: it is "simplified and illustrative", so the clip shows the pet greeting a paper visitor, nothing more (no speech, no claim of what the real robot does).
+
+Tool note: this needs an image-to-video model, which costs credits per attempt. Use whichever you already have (the earlier reel work used Veo). Ask yourself before each paid run; I do not run paid models. Try one attempt first.
+
+## Source
+Start frame: the accepted A-09 REST image (pet, arm down, round eyes, no visitor), taken from `public/mentis/home/adventures/A-09-pet-rest.webp` or the original 1448x1086 PNG you generated. Optional end frame, if the tool supports first and last frames: the accepted A-09 ACTIVE image (arm raised, happy eyes, coral LED, visitor). If end frame is supported, the clip is a clean rest-to-active motion; if not, use the prompt below with the start frame only.
+
+## Precision map
+LENGTH AND LOOP: 2 to 3 seconds, 24 fps, landscape 4:3 or 16:9 (crop to 4:3 later), no audio. It must loop: the last frame returns to the first (arm down, round eyes). If the tool cannot loop, ask for "arm raises, waves twice, then lowers", and I will ping-pong it in the page.
+MOTION, ONE ACTION: only the yellow lever arm with its cream card paddle moves: it pivots up at the shoulder block to about 60 degrees from vertical, waves gently side to side twice, and lowers. The paper visitor may sway very slightly. Nothing else moves.
+CAMERA: fixed. No zoom, no pan, no cut, no shake.
+FIXED: the pet's body, head, belly panel, sensor and wires, legs, the paper scrap, the violet tape and the line weight do not move, change shape or re-colour. The eyes may switch to the happy arcs (the active frame) while the arm is up, and the antenna ball may turn coral with its ticks, then both return.
+STYLE: the same hand-inked flat watercolour look; no motion blur, no morphing, no extra parts, no new characters, no text, no glow.
+NEGATIVES: no talking, no mouth movement, no second arm, no face on the visitor, no camera movement.
+
+## Prompt (plain wording, short, to avoid false refusals)
+"Animate this illustration for 3 seconds with a fixed camera. The small cardboard robot's yellow arm with its cream paddle lifts up to the side, waves gently left and right twice, then lowers back to where it started, so the last frame matches the first. The robot's eyes become happy closed arcs while the arm is raised and return afterwards. Everything else stays exactly still: the robot's body, the paper background, the tape and the line style. Flat hand-drawn illustration style, no text, no zoom, no extra objects."
+
+## Checks I run on delivery
+Frame-compare first and last frame (they should match within a few grey levels, so the loop is seamless); extract 5 frames across the clip and confirm only the arm, paddle, eyes and antenna ball change; the body, scrap and tape do not drift or warp; the arm keeps its length and shape (no stretching); no new objects or faces; fixed camera; no text. Then I transcode: MP4 (H.264, muted, about 480x360, under about 300 KB) plus WebM, with a poster frame (the rest image), wired in the AI section as a muted, looping, `playsInline` video that starts only when `MotionRoot` sets `.is-on`, with the existing static rest image as the fallback for reduced-motion visitors and while the video loads (no layout shift, same box as `.mh-adv-img`). Verified on desktop and in a 390 px frame. No new dependency.
