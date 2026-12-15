@@ -193,17 +193,7 @@ export function AdventureArt({ id }: { id: AdventureId }) {
 /* ---------- Reusable kit: five shared components, five assembled builds ---------- */
 export type KitBuild = "house" | "pet" | "vault" | "plant" | "game";
 
-// Component slots positions per build (x,y in 400x280 viewBox). Same five parts every time.
-export const KIT_LAYOUT: Record<KitBuild, Record<"controller" | "sensor" | "motor" | "buttons" | "lights", [number, number, number]>> = {
-  house: { controller: [200, 150, 0], sensor: [90, 130, 0], motor: [310, 160, 0], buttons: [150, 220, 0], lights: [220, 70, 0] },
-  pet: { controller: [200, 145, 0], sensor: [200, 66, 0], motor: [112, 158, 0], buttons: [290, 195, 0], lights: [118, 96, 0] },
-  vault: { controller: [140, 150, 0], sensor: [260, 90, 0], motor: [260, 170, 0], buttons: [200, 220, 0], lights: [120, 80, 0] },
-  plant: { controller: [270, 160, 0], sensor: [120, 190, 0], motor: [330, 90, 0], buttons: [330, 220, 0], lights: [170, 90, 0] },
-  game: { controller: [200, 130, 0], sensor: [90, 90, 0], motor: [320, 90, 0], buttons: [140, 200, 0], lights: [260, 200, 0] },
-};
-
-// A-14: the five shared parts as commissioned ink-and-wash art (224x168 WebP with alpha, each centred
-// on its own object so the slot origin in KIT_LAYOUT stays the part's centre; one common scale).
+// A-14: the five shared parts as commissioned ink-and-wash art (224x168 WebP with alpha).
 const KIT_PART_SRC = {
   controller: "/mentis/home/kit/A-14-controller.webp",
   sensor: "/mentis/home/kit/A-14-sensor.webp",
@@ -213,7 +203,27 @@ const KIT_PART_SRC = {
 } as const;
 
 export function KitPart({ kind }: { kind: keyof typeof KIT_PART_SRC }) {
-  return <image href={KIT_PART_SRC[kind]} x={-47} y={-35.3} width={94} height={70.6} preserveAspectRatio="xMidYMid meet" />;
+  return <Image src={KIT_PART_SRC[kind]} alt="" aria-hidden="true" width={224} height={168} sizes="96px" className="mh-kit-part-img" />;
+}
+
+/** The finished build for the kit demo: the active adventure picture, all five stacked, one shown. */
+export function KitBuildArt({ active }: { active: KitBuild }) {
+  return (
+    <div className="mh-kit-stage" role="img" aria-label={ADVENTURE_IMAGES[active]?.alt}>
+      {(Object.keys(ADVENTURE_IMAGES) as KitBuild[]).map((id) => (
+        <Image
+          key={id}
+          src={ADVENTURE_IMAGES[id]!.on}
+          alt=""
+          aria-hidden="true"
+          width={480}
+          height={360}
+          sizes="(max-width: 900px) 320px, 440px"
+          className={id === active ? "is-shown" : undefined}
+        />
+      ))}
+    </div>
+  );
 }
 
 /* ---------- Journey: path with a travelling dot ---------- */

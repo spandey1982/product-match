@@ -286,8 +286,21 @@
 
 /* ---- kit ---- */
 .mh-kit { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 32px; align-items: center; margin: 36px 0; }
-.mh-kit-svg { width: 100%; height: auto; }
-.mh-kit-part { transition: transform 1s cubic-bezier(0.5, 0, 0.2, 1); }
+.mh-kit-demo { background: var(--card); border: 3px solid var(--ink); border-radius: 16px; padding: 16px 16px 12px; text-align: center; }
+.mh-kit-cap { font-family: var(--hand); font-size: 1.25rem; margin: 0 0 6px; color: var(--ink); }
+.mh-kit-cap-arrow { margin: 4px 0 0; color: var(--violet); }
+.mh-kit-cap-arrow::before { content: "\2193  "; }
+.mh-kit-tray { list-style: none; margin: 0 0 4px; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
+.mh-kit-slot { margin: 0; display: flex; flex-direction: column; align-items: center; animation: mh-kit-pick 0.9s ease both; }
+.mh-kit-slot span { font-size: 0.75rem; font-weight: 600; }
+.mh-kit-part-img { width: 100%; max-width: 76px; height: auto; }
+.mh-kit-stage { position: relative; width: min(100%, 360px); aspect-ratio: 4 / 3; margin: 0 auto; }
+.mh-kit-stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; transition: opacity 0.5s ease; }
+.mh-kit-stage img.is-shown { opacity: 1; }
+.mh-kit-built { font-family: var(--hand); font-size: 1.5rem; margin: 0; color: var(--ink); }
+@keyframes mh-kit-pick { 0% { transform: translateY(0); } 35% { transform: translateY(-8px); } 100% { transform: translateY(0); } }
+@media (max-width: 480px) { .mh-kit-slot span { font-size: 0.62rem; } .mh-kit-demo { padding: 12px 8px 10px; } }
+@media (prefers-reduced-motion: reduce) { .mh-kit-slot { animation: none; } .mh-kit-stage img { transition: none; } }
 .mh-kit-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
 .mh-kit-points { padding-left: 20px; margin: 8px 0 0; }
 .mh-kit-points li { margin-bottom: 4px; }
@@ -436,7 +449,6 @@
   .mh-step { opacity: 1; }
   .mh-wc-stack > span { display: none; }
   .mh-wc-stack > span:first-child { display: inline; opacity: 1; transform: none; }
-  .mh-kit-part { transition: none; }
 }
 
 /* Tailwind preflight strips list markers; restore them where lists are prose. */

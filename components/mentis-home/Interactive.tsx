@@ -11,7 +11,7 @@ import {
   TIME_OPTIONS,
   type Adventure,
 } from "@/lib/mentis-home/content";
-import { AdventureArt, KIT_LAYOUT, KitPart, type KitBuild } from "./art";
+import { AdventureArt, KitBuildArt, KitPart, type KitBuild } from "./art";
 import { EnquireLink } from "./EnquireLink";
 import { useOnScreen, usePrefersReducedMotion } from "./MotionRoot";
 
@@ -245,22 +245,6 @@ const PART_LABEL: Record<(typeof PART_KINDS)[number], string> = {
   lights: "Lights",
 };
 
-function Silhouette({ build }: { build: KitBuild }) {
-  const p = { fill: "none", stroke: "var(--violet)", strokeWidth: 2.5, strokeDasharray: "4 8", strokeLinecap: "round" } as const;
-  switch (build) {
-    case "house":
-      return <path d="M60 140 L200 40 L340 140 V250 H60 z" {...p} />;
-    case "pet":
-      return <path d="M120 60 h160 v140 h-160 z M160 200 v40 M240 200 v40" {...p} />;
-    case "vault":
-      return <path d="M80 90 q120 -70 240 0 v140 h-240 z" {...p} />;
-    case "plant":
-      return <path d="M200 90 v90 M120 180 h160 l-16 70 h-128 z M200 120 q-60 -10 -60 -60" {...p} />;
-    case "game":
-      return <rect x="50" y="60" width="300" height="180" rx="30" {...p} />;
-  }
-}
-
 export function ModularKit() {
   const reduce = usePrefersReducedMotion();
   const [ref, visible] = useOnScreen<HTMLDivElement>();
@@ -274,20 +258,21 @@ export function ModularKit() {
   const build = KIT_BUILDS[i].id as KitBuild;
   return (
     <div className="mh-kit" ref={ref}>
-      <svg viewBox="0 0 400 280" className="mh-kit-svg" role="img" aria-label={`The same five parts (controller, sensor, motor, buttons, lights) arranged as: ${KIT_BUILDS[i].label}.`}>
-        <rect x="4" y="4" width="392" height="272" rx="16" fill="var(--card)" stroke="var(--ink)" strokeWidth="3" />
-        <g>
-          <Silhouette build={build} />
-        </g>
-        {PART_KINDS.map((k) => {
-          const [x, y] = KIT_LAYOUT[build][k];
-          return (
-            <g key={k} className="mh-kit-part" style={{ transform: `translate(${x}px, ${y}px)` }}>
+      <div className="mh-kit-demo">
+        <p className="mh-kit-cap">The kit: the same five parts every time</p>
+        <ul className="mh-kit-tray" aria-label="The five parts in the kit">
+          {PART_KINDS.map((k) => (
+            <li key={`${k}-${i}`} className="mh-kit-slot">
               <KitPart kind={k} />
-            </g>
-          );
-        })}
-      </svg>
+              <span>{PART_LABEL[k]}</span>
+            </li>
+          ))}
+        </ul>
+        <p className="mh-kit-cap mh-kit-cap-arrow" aria-hidden="true">becomes</p>
+        <KitBuildArt active={build} />
+        <p className="mh-kit-built">{KIT_BUILDS[i].label}</p>
+      </div>
+
       <div className="mh-kit-side">
         <div role="group" aria-label="Choose what the kit becomes" className="mh-kit-btns">
           {KIT_BUILDS.map((b, k) => (
@@ -307,7 +292,7 @@ export function ModularKit() {
         </div>
         {!reduce && (
           <button type="button" className="mh-linkbtn" onClick={() => setPaused((v) => !v)}>
-            {paused ? "Play the rearranging" : "Pause the rearranging"}
+            {paused ? "Play the builds" : "Pause the builds"}
           </button>
         )}
         <p className="mh-eyebrow">Same parts: {PART_KINDS.map((k) => PART_LABEL[k].toLowerCase()).join(", ")}</p>
