@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Nav, StickyCta } from "@/components/mentis-home/Nav";
 import Image from "next/image";
-import { RoverSketch, JourneyPath, StepGlyph, AdventureArt } from "@/components/mentis-home/art";
+import { RoverSketch, JourneyPath, StepGlyph, PetFlipbook } from "@/components/mentis-home/art";
 import { Situations } from "@/components/mentis-home/Situations";
 import { Adventures, ModularKit, Services, TimePicker, WordCycle } from "@/components/mentis-home/Interactive";
 import { EnquireLink } from "@/components/mentis-home/EnquireLink";
@@ -347,7 +347,7 @@ export default function MentisHomePage() {
               </div>
               <div className="mh-ai-col mh-ai-bots">
                 <p className="mh-ai-label">3 · The real robot moves</p>
-                <div className="mh-ai-bot"><AdventureArt id="pet" /></div>
+                <div className="mh-ai-bot"><PetFlipbook /></div>
               </div>
             </div>
             <p className="mh-ai-flow">Imagine it. Make it. Teach it. Improve it.</p>

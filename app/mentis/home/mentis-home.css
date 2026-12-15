@@ -231,11 +231,22 @@
 .mh-adv-img-rest { opacity: 1; transition: none; }
 .mh-adv-card.is-on .mh-adv-img-rest { opacity: 0; transition: opacity 0s linear 0.3s; }
 @media (prefers-reduced-motion: reduce) { .mh-adv-img-on, .mh-adv-card.is-on .mh-adv-img-rest { transition: none; } }
-/* AI section, column 3: the same pet, looping rest -> waving while the section is on screen
-   (MotionRoot adds .is-on only when motion is allowed, so reduced-motion visitors see the rest picture). */
+/* AI section, column 3: stop-motion wave (A-18), four registered stills stepped 0.4 s each while the
+   section is on screen. Order: rest, W1, W3, W2, W3, W2, W3, W1 (3.2 s loop). Frames are exclusive
+   (step-end, opacity 0/1). MotionRoot adds .is-on only when motion is allowed, so reduced-motion
+   visitors (and everyone before the section scrolls in) see frame 0, the rest picture. */
 .mh-ai-bot .mh-adv-img { width: min(100%, 300px); }
-.mh-ai.is-on .mh-ai-bot .mh-adv-img-on { animation: mh-pet-swap 3.6s ease-in-out infinite; }
-@keyframes mh-pet-swap { 0%, 28% { opacity: 0; } 38%, 78% { opacity: 1; } 88%, 100% { opacity: 0; } }
+.mh-flip .mh-flip-0 { opacity: 1; }
+.mh-flip .mh-flip-1, .mh-flip .mh-flip-2, .mh-flip .mh-flip-3 { opacity: 0; }
+.mh-ai.is-on .mh-flip img { animation-duration: 3.2s; animation-iteration-count: infinite; animation-timing-function: step-end; }
+.mh-ai.is-on .mh-flip-0 { animation-name: mh-flip-0; }
+.mh-ai.is-on .mh-flip-1 { animation-name: mh-flip-1; }
+.mh-ai.is-on .mh-flip-2 { animation-name: mh-flip-2; }
+.mh-ai.is-on .mh-flip-3 { animation-name: mh-flip-3; }
+@keyframes mh-flip-0 { 0% { opacity: 1; } 12.5%, 100% { opacity: 0; } }
+@keyframes mh-flip-1 { 0% { opacity: 0; } 12.5% { opacity: 1; } 25% { opacity: 0; } 87.5%, 100% { opacity: 1; } }
+@keyframes mh-flip-3 { 0%, 100% { opacity: 0; } 25% { opacity: 1; } 37.5% { opacity: 0; } 50% { opacity: 1; } 62.5% { opacity: 0; } 75% { opacity: 1; } 87.5% { opacity: 0; } }
+@keyframes mh-flip-2 { 0%, 100% { opacity: 0; } 37.5% { opacity: 1; } 50% { opacity: 0; } 62.5% { opacity: 1; } 75% { opacity: 0; } }
 .mh-tags { list-style: none; padding: 0; margin: 0 0 8px; display: flex; flex-wrap: wrap; gap: 6px; }
 .mh-tags li { font-size: 0.72rem; font-weight: 600; padding: 2px 10px; border-radius: 999px; background: var(--lilac); border: 1.5px solid var(--ink); }
 .mh-demo { min-height: 2.6em; font-style: italic; color: var(--violet-d) !important; }

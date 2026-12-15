@@ -90,6 +90,37 @@ const ADVENTURE_IMAGES: Partial<Record<AdventureId, { rest: string; on: string; 
 
 type AdventureId = "house" | "pet" | "vault" | "plant" | "game";
 
+/**
+ * Stop-motion wave for the AI section (A-18): four registered stills of the same robot,
+ * stepped by CSS (see .mh-flip in mentis-home.css) only while the section is on screen.
+ * Frame 0 is the rest picture and is the only one visible without motion.
+ */
+const PET_FLIP = [
+  "/mentis/home/adventures/A-18-wave-0-v2.webp",
+  "/mentis/home/adventures/A-18-wave-1-v2.webp",
+  "/mentis/home/adventures/A-18-wave-2-v2.webp",
+  "/mentis/home/adventures/A-18-wave-3-v2.webp",
+] as const;
+
+export function PetFlipbook() {
+  return (
+    <div className="mh-adv-img mh-flip">
+      {PET_FLIP.map((src, i) => (
+        <Image
+          key={src}
+          src={src}
+          alt={i === 0 ? "Illustration of a small cardboard robot pet waving one arm, drawn as a few still frames." : ""}
+          aria-hidden={i === 0 ? undefined : true}
+          width={480}
+          height={360}
+          sizes="(max-width: 900px) 226px, 300px"
+          className={`mh-flip-${i}`}
+        />
+      ))}
+    </div>
+  );
+}
+
 export function AdventureArt({ id }: { id: AdventureId }) {
   const img = ADVENTURE_IMAGES[id];
   if (img) {
