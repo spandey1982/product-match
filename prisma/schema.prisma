@@ -2154,3 +2154,25 @@ model PresenterReelJob {
   @@index([productId])
   @@map("presenter_reel_jobs")
 }
+
+// ── Mentis at-home trial — anonymous parent feedback ─────────────────────────
+// One row per submitted flyer-page form (/mentis/home-trial). Deliberately
+// carries NO identifier: no name/contact, no IP, no user agent, no session or
+// device id, no per-person tracking id. `source` is an optional print-batch /
+// placement tag shared by everyone who scans that batch (see
+// lib/home-trial/feedback.ts). Multi-select answers are JSON-string arrays via
+// lib/serialize.ts. Never expose through a public API; read only via the
+// admin page / export (requireAdmin).
+model HomeTrialFeedback {
+  id         String   @id @default(cuid())
+  createdAt  DateTime @default(now())
+  source     String?
+  situations String // JSON array of option ids (Q1)
+  notice     String? // Q2 option id
+  priorities String // JSON array of option ids, max 2 (Q3)
+  likelihood String? // Q4 option id
+  locality   String? // broad area only, max 80 chars
+
+  @@index([createdAt])
+  @@map("home_trial_feedback")
+}
