@@ -196,25 +196,24 @@ export type KitBuild = "house" | "pet" | "vault" | "plant" | "game";
 // Component slots positions per build (x,y in 400x280 viewBox). Same five parts every time.
 export const KIT_LAYOUT: Record<KitBuild, Record<"controller" | "sensor" | "motor" | "buttons" | "lights", [number, number, number]>> = {
   house: { controller: [200, 150, 0], sensor: [90, 130, 0], motor: [310, 160, 0], buttons: [150, 220, 0], lights: [220, 70, 0] },
-  pet: { controller: [200, 140, 0], sensor: [200, 70, 0], motor: [120, 150, 0], buttons: [280, 190, 0], lights: [160, 100, 0] },
+  pet: { controller: [200, 145, 0], sensor: [200, 66, 0], motor: [112, 158, 0], buttons: [290, 195, 0], lights: [118, 96, 0] },
   vault: { controller: [140, 150, 0], sensor: [260, 90, 0], motor: [260, 170, 0], buttons: [200, 220, 0], lights: [120, 80, 0] },
   plant: { controller: [270, 160, 0], sensor: [120, 190, 0], motor: [330, 90, 0], buttons: [330, 220, 0], lights: [170, 90, 0] },
   game: { controller: [200, 130, 0], sensor: [90, 90, 0], motor: [320, 90, 0], buttons: [140, 200, 0], lights: [260, 200, 0] },
 };
 
-export function KitPart({ kind }: { kind: "controller" | "sensor" | "motor" | "buttons" | "lights" }) {
-  switch (kind) {
-    case "controller":
-      return (<><rect x="-34" y="-22" width="68" height="44" rx="6" fill="var(--violet)" {...S} /><path d="M-20 -8 h16 M-20 4 h28" stroke="var(--white)" strokeWidth="2.5" strokeLinecap="round" /></>);
-    case "sensor":
-      return (<><circle r="20" fill="var(--mint)" {...S} /><circle r="7" fill={INK} /></>);
-    case "motor":
-      return (<><rect x="-26" y="-18" width="52" height="36" rx="8" fill="var(--amber)" {...S} /><circle cx="26" cy="0" r="8" fill="var(--white)" {...S} /></>);
-    case "buttons":
-      return (<><circle cx="-14" r="10" fill="var(--coral)" {...S} /><circle cx="14" r="10" fill="var(--teal)" {...S} /></>);
-    case "lights":
-      return (<><circle cx="-14" r="8" fill="var(--butter)" {...S} /><circle cx="2" r="8" fill="var(--butter)" {...S} /><circle cx="18" r="8" fill="var(--butter)" {...S} /></>);
-  }
+// A-14: the five shared parts as commissioned ink-and-wash art (224x168 WebP with alpha, each centred
+// on its own object so the slot origin in KIT_LAYOUT stays the part's centre; one common scale).
+const KIT_PART_SRC = {
+  controller: "/mentis/home/kit/A-14-controller.webp",
+  sensor: "/mentis/home/kit/A-14-sensor.webp",
+  motor: "/mentis/home/kit/A-14-motor.webp",
+  buttons: "/mentis/home/kit/A-14-buttons.webp",
+  lights: "/mentis/home/kit/A-14-lights.webp",
+} as const;
+
+export function KitPart({ kind }: { kind: keyof typeof KIT_PART_SRC }) {
+  return <image href={KIT_PART_SRC[kind]} x={-47} y={-35.3} width={94} height={70.6} preserveAspectRatio="xMidYMid meet" />;
 }
 
 /* ---------- Journey: path with a travelling dot ---------- */
