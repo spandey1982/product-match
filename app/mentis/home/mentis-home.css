@@ -236,6 +236,9 @@
    (step-end, opacity 0/1). MotionRoot adds .is-on only when motion is allowed, so reduced-motion
    visitors (and everyone before the section scrolls in) see frame 0, the rest picture. */
 .mh-ai-bot .mh-adv-img { width: min(100%, 300px); }
+.mh-ai-photo { margin: 16px 0 0; }
+.mh-ai-photo img { display: block; width: min(100%, 240px); height: auto; border-radius: 14px; border: 2px solid var(--violet-l); }
+.mh-ai-photo figcaption { margin-top: 6px; }
 .mh-flip .mh-flip-0 { opacity: 1; }
 .mh-flip .mh-flip-1, .mh-flip .mh-flip-2, .mh-flip .mh-flip-3 { opacity: 0; }
 .mh-ai.is-on .mh-flip img { animation-duration: 3.2s; animation-iteration-count: infinite; animation-timing-function: step-end; }

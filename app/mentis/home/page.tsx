@@ -344,6 +344,16 @@ export default function MentisHomePage() {
   wave arm
     speed: normal  →  faster`}</pre>
                 <p className="mh-note mh-on-dark">Simplified and illustrative.</p>
+                <figure className="mh-ai-photo">
+                  <Image
+                    src="/mentis/home/A-19-child-points.webp"
+                    alt="A child's hand points at a small cardboard robot with big round eyes and a distance sensor on its belly, while an adult's hand rests beside a laptop in the background."
+                    width={480}
+                    height={600}
+                    sizes="240px"
+                  />
+                  <figcaption className="mh-note mh-on-dark">Illustrative image, not a real family or guide.</figcaption>
+                </figure>
               </div>
               <div className="mh-ai-col mh-ai-bots">
                 <p className="mh-ai-label">3 · The real robot moves</p>

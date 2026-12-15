@@ -980,3 +980,11 @@ Slot, delivery and checks are unchanged from the section above (one 4:5 portrait
 
 ## What I check on delivery
 Same as the original checks, plus: the robot matches A-18 (cardboard body, two big round eyes, one raised arm, no wheels needed to match exactly but must read as that robot); no face; five fingers on the pointing hand and not touching; one arm per person; screen not visible; no readable text; light and colour match A-01.
+
+---
+
+# A-19 verdict: PASS, wired in
+
+Delivered 1122x1402 (4:5), opaque. Checks: no face (only a sliver of the child's head edge in the top-left corner, blurred); pointing hand has five fingers, index extended, fingertip stops short of the robot's arm; left hand flat on the table; one arm per person; guide's hand rests at the laptop, nobody types or touches the robot; laptop screen not visible, no readable text; amber pencil present; warm window light matches A-01; the robot is the cardboard pet (two round eyes, smile, antenna, belly sensor, purple panel, yellow arm), matching column 3.
+Accepted deviations: the robot has a smile and an antenna ball and the arm is half raised, not mid-wave; the guide wears a short peach tee, not a visible polo with the logo (only sleeve and hand show, so it reads as the guide's colour).
+Wired: `public/mentis/home/A-19-child-points.webp` (480x600, 23 KB) in AI column 2 under "Simplified and illustrative.", 240 px wide, with the caption "Illustrative image, not a real family or guide." Checked desktop and 390 px (no overflow, loads). Source kept in gitignored `research/prototypes/a19/`.
