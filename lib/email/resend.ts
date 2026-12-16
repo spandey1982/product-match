@@ -61,3 +61,35 @@ export async function sendPasswordResetEmail(to: string, resetUrl: string): Prom
     throw new Error(`Resend email send failed: ${error.message}`);
   }
 }
+
+const escapeHtml = (s: string) =>
+  s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+/**
+ * Tells the team someone left their details on the Coming Soon page. Sent to
+ * MENTIS_CONTACT_NOTIFY_EMAIL. Best-effort: returns false (never throws) when
+ * email isn't configured or the send fails, so saving the contact is never
+ * affected.
+ */
+export async function sendComingSoonContactNotification(contact: {
+  email: string | null;
+  phone: string | null;
+}): Promise<boolean> {
+  const to = process.env.MENTIS_CONTACT_NOTIFY_EMAIL;
+  if (!to || !isEmailConfigured()) return false;
+  try {
+    const { error } = await getClient().emails.send({
+      from: process.env.EMAIL_FROM || "Mentis <onboarding@resend.dev>",
+      to,
+      subject: "New contact left on the Mentis Coming Soon page",
+      html: `<div style="font-family: sans-serif; color: #1f2937;">
+        <p>Someone left their details on the Coming Soon page:</p>
+        <p>Email: <strong>${escapeHtml(contact.email ?? "not given")}</strong><br/>
+        Contact number: <strong>${escapeHtml(contact.phone ?? "not given")}</strong></p>
+      </div>`,
+    });
+    return !error;
+  } catch {
+    return false;
+  }
+}

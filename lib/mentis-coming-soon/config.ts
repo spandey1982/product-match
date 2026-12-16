@@ -28,3 +28,10 @@ export const MENTIS_CONTACT_PHONE_TEL = "+918073449615";
  */
 export const ENABLE_MENTIS_COLOUR_CUSTOMIZER =
   process.env.NODE_ENV !== "production" || process.env.NEXT_PUBLIC_MENTIS_COLOUR_CUSTOMIZER === "true";
+
+/** The same number reaches us three ways: WhatsApp (listed first), call and text. */
+export const MENTIS_CONTACT_WHATSAPP = "918073449615"; // wa.me format: digits only, with country code
+export const MENTIS_CONTACT_WHATSAPP_MESSAGE = "Hi Mentis, I'd like to know more.";
+
+/** Email address shown under the number for anyone who prefers to write to us. */
+export const MENTIS_CONTACT_EMAIL = "contactus@mentishq.com";
