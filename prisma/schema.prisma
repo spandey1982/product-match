@@ -2325,3 +2325,30 @@ model MarketingCreativeJob {
   @@index([productId])
   @@map("marketing_creative_jobs")
 }
+
+// ── Mentis Coming Soon page — "Leave your contact here" ─────────────────────
+// One row per visitor who leaves an email and/or phone number on the root
+// coming-soon page, so the team can reach out at launch. Personal data: read
+// only via requireAdmin-gated routes (admin page + CSV export), never through
+// a public API. At least one of email / phone is always set (enforced in
+// lib/mentis-coming-soon/contact.ts). No IP, user agent or other identifier.
+model ComingSoonContact {
+  id        String   @id @default(cuid())
+  createdAt DateTime @default(now())
+  email     String?
+  phone     String?
+
+  @@index([createdAt])
+  @@map("coming_soon_contacts")
+}
+
+// Aggregate visit counter for the Coming Soon page: one row per calendar day
+// (Asia/Kolkata, "YYYY-MM-DD"), with a count of browser sessions that opened
+// the page. No IP, user agent, cookie or per-visitor record is stored.
+model ComingSoonVisitDay {
+  id     String @id @default(cuid())
+  day    String @unique
+  visits Int    @default(0)
+
+  @@map("coming_soon_visit_days")
+}

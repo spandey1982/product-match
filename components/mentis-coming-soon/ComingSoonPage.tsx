@@ -6,6 +6,8 @@ import { AnimatedWordCycle } from "./AnimatedWordCycle";
 import { ComingSoonHeadline } from "./ComingSoonHeadline";
 import { bodyFont, displayFont } from "./fonts";
 import { ContactLine } from "./ContactLine";
+import { LeaveContact } from "./LeaveContact";
+import { VisitCounter } from "./VisitCounter";
 import { MentisBrandHeader } from "./MentisBrandHeader";
 import styles from "./coming-soon.module.css";
 
@@ -18,14 +20,19 @@ export function ComingSoonPage() {
       style={themeCssVariables(DEFAULT_COLOURS) as CSSProperties}
       data-mentis-theme-root
     >
+      <a href="#contact" className={styles.contactTab}>
+        Contact
+      </a>
       <MentisBrandHeader />
       <main className={styles.main}>
         <div className={styles.group}>
           <ComingSoonHeadline />
           <AnimatedWordCycle />
+          <LeaveContact />
         </div>
       </main>
       <ContactLine />
+      <VisitCounter />
       {ENABLE_MENTIS_COLOUR_CUSTOMIZER && <ColourCustomizer />}
     </div>
   );

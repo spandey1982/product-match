@@ -1,0 +1,80 @@
+/* "Leave your contact here" block. Uses the page's --mentis-* theme variables. */
+.wrap {
+  width: min(100%, 40rem);
+  margin: clamp(1.6rem, 5vh, 3rem) auto 0;
+  text-align: center;
+  scroll-margin-top: 1.5rem;
+}
+.heading {
+  margin: 0 0 0.9rem;
+  font-family: var(--ms-display), system-ui, sans-serif;
+  font-weight: 700;
+  font-size: clamp(1.05rem, 2vw, 1.35rem);
+  letter-spacing: -0.01em;
+}
+.form { margin: 0; }
+.row { display: flex; gap: 0.6rem; align-items: stretch; }
+.field { flex: 1 1 0; min-width: 0; display: block; }
+.field input {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.7rem 1rem;
+  font: inherit;
+  font-size: 1rem;
+  color: var(--mentis-general-text);
+  background: rgba(255, 255, 255, 0.65);
+  border: 2px solid color-mix(in srgb, var(--mentis-general-text) 35%, transparent);
+  border-radius: 12px;
+}
+.field input::placeholder { color: color-mix(in srgb, var(--mentis-general-text) 62%, transparent); }
+.field input:focus-visible,
+.button:focus-visible {
+  outline: 3px solid var(--mentis-word-emphasis);
+  outline-offset: 2px;
+}
+.button {
+  flex: 0 0 auto;
+  min-height: 48px;
+  padding: 0.7rem 1.5rem;
+  font: inherit;
+  font-weight: 700;
+  color: var(--mentis-tagline-text);
+  background: var(--mentis-tagline-background);
+  border: 0;
+  border-radius: 12px;
+  cursor: pointer;
+}
+.button:disabled { opacity: 0.6; cursor: wait; }
+.note {
+  margin: 0.75rem 0 0;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  opacity: 0.85;
+}
+.note span { font-weight: 700; }
+.error {
+  margin: 0.7rem auto 0;
+  max-width: 28rem;
+  padding: 0.55rem 0.9rem;
+  font-weight: 700;
+  color: #7a1410;
+  background: #fff;
+  border: 2px solid #b3261e;
+  border-radius: 8px;
+}
+.thanks {
+  margin: 0;
+  padding: 1rem 1.2rem;
+  font-weight: 700;
+  font-size: 1.1rem;
+  background: rgba(255, 255, 255, 0.65);
+  border: 2px solid color-mix(in srgb, var(--mentis-word-emphasis) 60%, transparent);
+  border-radius: 12px;
+}
+.sr, .trap { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.trap { left: -9999px; }
+
+@media (max-width: 600px) {
+  .row { flex-direction: column; }
+  .button { width: 100%; }
+}
