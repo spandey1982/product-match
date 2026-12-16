@@ -10,8 +10,8 @@ export async function GET() {
   // Quote every cell and neutralise spreadsheet formula prefixes.
   const cell = (v: string) => `"${(/^[=+\-@]/.test(v) && !/^\+\d/.test(v) ? `'${v}` : v).replace(/"/g, '""')}"`;
   const lines = [
-    "submitted_at,email,phone,source",
-    ...rows.map((r) => [r.createdAt.toISOString(), r.email ?? "", r.phone ?? "", r.source ?? ""].map(cell).join(",")),
+    "submitted_at,email,phone,source,free_trial",
+    ...rows.map((r) => [r.createdAt.toISOString(), r.email ?? "", r.phone ?? "", r.source ?? "", r.wantsTrial ? "yes" : ""].map(cell).join(",")),
   ];
   return new NextResponse(lines.join("\n"), {
     headers: {

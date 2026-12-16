@@ -7,6 +7,7 @@ import { ComingSoonHeadline } from "./ComingSoonHeadline";
 import { bodyFont, displayFont } from "./fonts";
 import { ContactLine } from "./ContactLine";
 import { LeaveContact } from "./LeaveContact";
+import { TrialCta } from "./TrialCta";
 import { PeekLink } from "./PeekLink";
 import { VisitCounter } from "./VisitCounter";
 import { MentisBrandHeader } from "./MentisBrandHeader";
@@ -29,6 +30,7 @@ export function ComingSoonPage() {
         <div className={styles.group}>
           <ComingSoonHeadline />
           <AnimatedWordCycle />
+          <TrialCta />
           <LeaveContact />
           <PeekLink />
         </div>

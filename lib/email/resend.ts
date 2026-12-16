@@ -74,6 +74,7 @@ const escapeHtml = (s: string) =>
 export async function sendComingSoonContactNotification(contact: {
   email: string | null;
   phone: string | null;
+  wantsTrial?: boolean;
 }): Promise<boolean> {
   const to = process.env.MENTIS_CONTACT_NOTIFY_EMAIL;
   if (!to || !isEmailConfigured()) return false;
@@ -81,9 +82,11 @@ export async function sendComingSoonContactNotification(contact: {
     const { error } = await getClient().emails.send({
       from: process.env.EMAIL_FROM || "Mentis <onboarding@resend.dev>",
       to,
-      subject: "New contact left on the Mentis Coming Soon page",
+      subject: contact.wantsTrial
+        ? "FREE TRIAL request on the Mentis Coming Soon page"
+        : "New contact left on the Mentis Coming Soon page",
       html: `<div style="font-family: sans-serif; color: #1f2937;">
-        <p>Someone left their details on the Coming Soon page:</p>
+        <p>${contact.wantsTrial ? "<strong>They asked for a FREE TRIAL.</strong> Please reach out soon." : "Someone left their details on the Coming Soon page:"}</p>
         <p>Email: <strong>${escapeHtml(contact.email ?? "not given")}</strong><br/>
         Contact number: <strong>${escapeHtml(contact.phone ?? "not given")}</strong></p>
       </div>`,
