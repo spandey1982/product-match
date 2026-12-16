@@ -2337,18 +2337,24 @@ model ComingSoonContact {
   createdAt DateTime @default(now())
   email     String?
   phone     String?
+  source    String? // arrival tag from ?src=, when present
 
   @@index([createdAt])
   @@map("coming_soon_contacts")
 }
 
 // Aggregate visit counter for the Coming Soon page: one row per calendar day
-// (Asia/Kolkata, "YYYY-MM-DD"), with a count of browser sessions that opened
-// the page. No IP, user agent, cookie or per-visitor record is stored.
+// (Asia/Kolkata, "YYYY-MM-DD"), arrival source and device class, counting
+// browser sessions that opened the page. `source` is the print/placement tag
+// from `?src=` ("direct" when absent); `device` is "mobile" | "desktop". No
+// IP, user agent, cookie or per-visitor record is stored.
 model ComingSoonVisitDay {
   id     String @id @default(cuid())
-  day    String @unique
+  day    String
+  source String @default("direct")
+  device String @default("desktop")
   visits Int    @default(0)
 
+  @@unique([day, source, device])
   @@map("coming_soon_visit_days")
 }

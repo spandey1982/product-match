@@ -5,6 +5,14 @@ import styles from "./leave-contact.module.css";
 
 type Status = "idle" | "sending" | "done";
 
+function readSource(): string | null {
+  try {
+    return sessionStorage.getItem("ms-src");
+  } catch {
+    return null;
+  }
+}
+
 // "Leave your contact here": email and/or number. At least one is needed (the
 // server enforces it too). Answers stay filled in if a save fails.
 export function LeaveContact() {
@@ -27,7 +35,7 @@ export function LeaveContact() {
       const res = await fetch("/api/public/coming-soon-contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, phone, website: trap }),
+        body: JSON.stringify({ email, phone, source: readSource(), website: trap }),
       });
       if (!res.ok) {
         const data = (await res.json().catch(() => null)) as { error?: string } | null;

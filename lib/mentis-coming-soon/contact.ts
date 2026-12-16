@@ -1,3 +1,5 @@
+import { parseSource } from "./source";
+
 /** Validation for the Coming Soon "Leave your contact here" form. Framework-independent. */
 
 export const MAX_EMAIL = 254;
@@ -8,6 +10,7 @@ const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 export interface ContactInput {
   email: string | null;
   phone: string | null;
+  source: string | null;
 }
 
 export type ContactResult = { ok: true; value: ContactInput } | { ok: false; error: string };
@@ -42,5 +45,5 @@ export function validateContact(body: unknown): ContactResult {
   if (!email && !phone) {
     return { ok: false, error: "Please leave an email or a contact number." };
   }
-  return { ok: true, value: { email, phone } };
+  return { ok: true, value: { email, phone, source: parseSource(b.source) } };
 }

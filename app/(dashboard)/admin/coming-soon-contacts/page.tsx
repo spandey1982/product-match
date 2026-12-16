@@ -10,16 +10,18 @@ export const dynamic = "force-dynamic";
 export default async function ComingSoonContactsPage() {
   const session = await getSession();
   if (!isAdmin(session)) notFound();
-  const [rows, total, visitDays] = await Promise.all([
+  const today = istDay();
+  const [rows, total, byDay, bySource, byDevice, allTime] = await Promise.all([
     db.comingSoonContact.findMany({ orderBy: { createdAt: "desc" }, take: 500 }),
     db.comingSoonContact.count(),
-    db.comingSoonVisitDay.findMany({ orderBy: { day: "desc" }, take: 14 }),
+    db.comingSoonVisitDay.groupBy({ by: ["day"], _sum: { visits: true }, orderBy: { day: "desc" }, take: 14 }),
+    db.comingSoonVisitDay.groupBy({ by: ["source"], _sum: { visits: true }, orderBy: { _sum: { visits: "desc" } } }),
+    db.comingSoonVisitDay.groupBy({ by: ["device"], _sum: { visits: true } }),
+    db.comingSoonVisitDay.aggregate({ _sum: { visits: true } }),
   ]);
-  const allTime = await db.comingSoonVisitDay.aggregate({ _sum: { visits: true } });
-  const today = istDay();
-  const todayVisits = visitDays.find((d) => d.day === today)?.visits ?? 0;
+  const todayVisits = byDay.find((d) => d.day === today)?._sum.visits ?? 0;
   return (
-    <div className="mx-auto max-w-3xl space-y-6 p-6">
+    <div className="mx-auto max-w-4xl space-y-6 p-6">
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-2xl font-semibold">Coming Soon contacts</h1>
@@ -31,25 +33,53 @@ export default async function ComingSoonContactsPage() {
       </div>
       <div>
         <h2 className="mb-2 font-medium">Visits to the Coming Soon page</h2>
-        <p className="mb-2 text-sm text-gray-600">
+        <p className="mb-3 text-sm text-gray-600">
           Today: <strong>{todayVisits}</strong> · All time: <strong>{allTime._sum.visits ?? 0}</strong>. One count per
-          browser session; bots skipped; nothing identifying is stored.
+          browser session; bots skipped; nothing identifying is stored. Browsers opened once with <code>?internal=1</code> are excluded.
         </p>
-        <ul className="space-y-1 text-sm">
-          {visitDays.map((d) => (
-            <li key={d.day} className="flex justify-between border-b py-1">
-              <span>{d.day}</span>
-              <span className="font-mono">{d.visits}</span>
-            </li>
-          ))}
-        </ul>
+        <div className="grid gap-6 md:grid-cols-3 text-sm">
+          <div>
+            <h3 className="mb-1 font-medium">By day (last 14)</h3>
+            <ul className="space-y-1">
+              {byDay.map((d) => (
+                <li key={d.day} className="flex justify-between border-b py-1">
+                  <span>{d.day}</span>
+                  <span className="font-mono">{d._sum.visits ?? 0}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h3 className="mb-1 font-medium">By arrival (?src=)</h3>
+            <ul className="space-y-1">
+              {bySource.map((d) => (
+                <li key={d.source} className="flex justify-between border-b py-1">
+                  <span>{d.source}</span>
+                  <span className="font-mono">{d._sum.visits ?? 0}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h3 className="mb-1 font-medium">By device</h3>
+            <ul className="space-y-1">
+              {byDevice.map((d) => (
+                <li key={d.device} className="flex justify-between border-b py-1">
+                  <span>{d.device}</span>
+                  <span className="font-mono">{d._sum.visits ?? 0}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
       </div>
       <table className="w-full text-left text-sm">
         <thead>
           <tr className="border-b">
             <th className="py-2 pr-3">When</th>
             <th className="pr-3">Email</th>
-            <th>Contact number</th>
+            <th className="pr-3">Contact number</th>
+            <th>Source</th>
           </tr>
         </thead>
         <tbody>
@@ -57,7 +87,8 @@ export default async function ComingSoonContactsPage() {
             <tr key={r.id} className="border-b">
               <td className="py-2 pr-3 whitespace-nowrap">{r.createdAt.toISOString().slice(0, 16).replace("T", " ")}</td>
               <td className="pr-3">{r.email ?? "—"}</td>
-              <td>{r.phone ?? "—"}</td>
+              <td className="pr-3">{r.phone ?? "—"}</td>
+              <td>{r.source ?? "—"}</td>
             </tr>
           ))}
         </tbody>
