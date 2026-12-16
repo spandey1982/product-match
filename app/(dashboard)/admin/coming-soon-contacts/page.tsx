@@ -11,14 +11,17 @@ export default async function ComingSoonContactsPage() {
   const session = await getSession();
   if (!isAdmin(session)) notFound();
   const today = istDay();
-  const [rows, total, byDay, bySource, byDevice, allTime] = await Promise.all([
+  const [rows, total, byDay, bySource, byDevice, allTime, glimpse] = await Promise.all([
     db.comingSoonContact.findMany({ orderBy: { createdAt: "desc" }, take: 500 }),
     db.comingSoonContact.count(),
     db.comingSoonVisitDay.groupBy({ by: ["day"], _sum: { visits: true }, orderBy: { day: "desc" }, take: 14 }),
     db.comingSoonVisitDay.groupBy({ by: ["source"], _sum: { visits: true }, orderBy: { _sum: { visits: "desc" } } }),
     db.comingSoonVisitDay.groupBy({ by: ["device"], _sum: { visits: true } }),
     db.comingSoonVisitDay.aggregate({ _sum: { visits: true } }),
+    db.comingSoonClickDay.groupBy({ by: ["day"], where: { target: "glimpse" }, _sum: { clicks: true }, orderBy: { day: "desc" }, take: 14 }),
   ]);
+  const glimpseTotal = glimpse.reduce((n, d) => n + (d._sum.clicks ?? 0), 0);
+  const glimpseToday = glimpse.find((d) => d.day === today)?._sum.clicks ?? 0;
   const todayVisits = byDay.find((d) => d.day === today)?._sum.visits ?? 0;
   return (
     <div className="mx-auto max-w-4xl space-y-6 p-6">
@@ -72,6 +75,13 @@ export default async function ComingSoonContactsPage() {
             </ul>
           </div>
         </div>
+      </div>
+      <div>
+        <h2 className="mb-2 font-medium">&ldquo;Have a glimpse&rdquo; link clicks</h2>
+        <p className="text-sm text-gray-600">
+          Today: <strong>{glimpseToday}</strong> · Last 14 days: <strong>{glimpseTotal}</strong>. Counted per tap; bots and
+          internal browsers skipped.
+        </p>
       </div>
       <table className="w-full text-left text-sm">
         <thead>

@@ -2358,3 +2358,17 @@ model ComingSoonVisitDay {
   @@unique([day, source, device])
   @@map("coming_soon_visit_days")
 }
+
+// Aggregate click counter for tracked links on the Coming Soon page (today:
+// "glimpse", the link to /mentis/home). One row per day, link and arrival
+// source. No IP, user agent or visitor id is stored.
+model ComingSoonClickDay {
+  id     String @id @default(cuid())
+  day    String
+  target String
+  source String @default("direct")
+  clicks Int    @default(0)
+
+  @@unique([day, target, source])
+  @@map("coming_soon_click_days")
+}

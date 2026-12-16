@@ -11,6 +11,15 @@ import { parseSource } from "@/lib/mentis-coming-soon/source";
 // only; excluded browsers send no visits and tag no contacts.
 const IGNORE_KEY = "ms-internal";
 
+/** True when this browser was marked internal with ?internal=1. */
+export function isInternalBrowser(): boolean {
+  try {
+    return Boolean(localStorage.getItem(IGNORE_KEY));
+  } catch {
+    return false;
+  }
+}
+
 export function VisitCounter() {
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
