@@ -11,7 +11,7 @@ export default async function ComingSoonContactsPage() {
   const session = await getSession();
   if (!isAdmin(session)) notFound();
   const today = istDay();
-  const [rows, total, byDay, bySource, byDevice, allTime, glimpse] = await Promise.all([
+  const [rows, total, byDay, bySource, byDevice, allTime, glimpse, taps] = await Promise.all([
     db.comingSoonContact.findMany({ orderBy: { createdAt: "desc" }, take: 500 }),
     db.comingSoonContact.count(),
     db.comingSoonVisitDay.groupBy({ by: ["day"], _sum: { visits: true }, orderBy: { day: "desc" }, take: 14 }),
@@ -19,7 +19,9 @@ export default async function ComingSoonContactsPage() {
     db.comingSoonVisitDay.groupBy({ by: ["device"], _sum: { visits: true } }),
     db.comingSoonVisitDay.aggregate({ _sum: { visits: true } }),
     db.comingSoonClickDay.groupBy({ by: ["day"], where: { target: "glimpse" }, _sum: { clicks: true }, orderBy: { day: "desc" }, take: 14 }),
+    db.comingSoonClickDay.groupBy({ by: ["target"], _sum: { clicks: true } }),
   ]);
+  const tapsOf = (t: string) => taps.find((x) => x.target === t)?._sum.clicks ?? 0;
   const glimpseTotal = glimpse.reduce((n, d) => n + (d._sum.clicks ?? 0), 0);
   const glimpseToday = glimpse.find((d) => d.day === today)?._sum.clicks ?? 0;
   const todayVisits = byDay.find((d) => d.day === today)?._sum.visits ?? 0;
@@ -82,6 +84,10 @@ export default async function ComingSoonContactsPage() {
           Today: <strong>{glimpseToday}</strong> · Last 14 days: <strong>{glimpseTotal}</strong>. Counted per tap; bots and
           internal browsers skipped.
         </p>
+        <p className="mt-1 text-sm text-gray-600">
+          Free trial button taps (all time): <strong>{tapsOf("trial")}</strong> · WhatsApp trial taps:{" "}
+          <strong>{tapsOf("trial-whatsapp")}</strong>
+        </p>
       </div>
       <table className="w-full text-left text-sm">
         <thead>
@@ -89,16 +95,18 @@ export default async function ComingSoonContactsPage() {
             <th className="py-2 pr-3">When</th>
             <th className="pr-3">Email</th>
             <th className="pr-3">Contact number</th>
-            <th>Source</th>
+            <th className="pr-3">Source</th>
+            <th>Free trial</th>
           </tr>
         </thead>
         <tbody>
           {rows.map((r) => (
-            <tr key={r.id} className="border-b">
+            <tr key={r.id} className={r.wantsTrial ? "border-b bg-amber-50" : "border-b"}>
               <td className="py-2 pr-3 whitespace-nowrap">{r.createdAt.toISOString().slice(0, 16).replace("T", " ")}</td>
               <td className="pr-3">{r.email ?? "—"}</td>
               <td className="pr-3">{r.phone ?? "—"}</td>
-              <td>{r.source ?? "—"}</td>
+              <td className="pr-3">{r.source ?? "—"}</td>
+              <td>{r.wantsTrial ? <strong className="text-red-700">Yes</strong> : "—"}</td>
             </tr>
           ))}
         </tbody>

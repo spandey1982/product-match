@@ -2333,11 +2333,12 @@ model MarketingCreativeJob {
 // a public API. At least one of email / phone is always set (enforced in
 // lib/mentis-coming-soon/contact.ts). No IP, user agent or other identifier.
 model ComingSoonContact {
-  id        String   @id @default(cuid())
-  createdAt DateTime @default(now())
-  email     String?
-  phone     String?
-  source    String? // arrival tag from ?src=, when present
+  id         String   @id @default(cuid())
+  createdAt  DateTime @default(now())
+  email      String?
+  phone      String?
+  source     String? // arrival tag from ?src=, when present
+  wantsTrial Boolean  @default(false) // asked for a free trial
 
   @@index([createdAt])
   @@map("coming_soon_contacts")

@@ -35,3 +35,5 @@ export const MENTIS_CONTACT_WHATSAPP_MESSAGE = "Hi Mentis, I'd like to know more
 
 /** Email address shown under the number for anyone who prefers to write to us. */
 export const MENTIS_CONTACT_EMAIL = "contactus@mentishq.com";
+
+export const MENTIS_TRIAL_WHATSAPP_MESSAGE = "Hi Mentis, I'd like to book a free trial.";

@@ -7,7 +7,7 @@ import { istDay } from "@/lib/mentis-coming-soon/visits";
 
 // Aggregate daily click counter for known link targets only. Nothing
 // identifying is stored; the IP is an in-memory rate-limit key.
-const TARGETS = new Set(["glimpse"]);
+const TARGETS = new Set(["glimpse", "trial", "trial-whatsapp"]);
 const consume = createRateLimiter(20, 10 * 60 * 1000);
 const BOT = /bot|crawl|spider|slurp|preview|headless|lighthouse|curl|wget|python|monitor/i;
 
