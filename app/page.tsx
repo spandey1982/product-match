@@ -11,6 +11,8 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
   openGraph: { url: "/", title: TITLE, description: DESCRIPTION },
   twitter: { title: TITLE, description: DESCRIPTION },
+  // Same tab icon as /mentis/home (the Mentis gear "M"), instead of the old site-wide sparkle.
+  icons: { icon: "/mentis/favicon.svg", shortcut: "/mentis/favicon.svg" },
 };
 
 export default function RootPage() {
