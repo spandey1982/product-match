@@ -79,6 +79,8 @@
 
 /* ---- Group B: Coming Soon + statement ---- */
 .main {
+  position: relative;
+  z-index: 1; /* above the decorative neon tags */
   flex: 1;
   display: flex;
   align-items: center;
@@ -92,7 +94,7 @@
 }
 /* ---- Group C: animated statement ---- */
 .statement {
-  margin: clamp(1rem, 3vh, 2rem) 0 0;
+  margin: 0; /* the link block above sets the gap */
   font-family: var(--ms-display), system-ui, sans-serif;
   font-weight: 700;
   font-size: clamp(1.7rem, 4.4vw + 0.3rem, 3.4rem);

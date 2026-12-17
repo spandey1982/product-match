@@ -1,0 +1,68 @@
+/* Wraps the link and its two stacks. --above-h / --below-h are the room each stack
+   gets; --pad mirrors .main's top padding in
+   coming-soon.module.css. */
+.block {
+  --above-h: clamp(3.6rem, 8vh, 4.4rem); /* just enough for the top lines to show */
+  --below-h: clamp(4rem, 9vh, 4.8rem);
+  --pad: clamp(16px, 4vh, 64px);
+  position: relative;
+  /* Top: the stack touches the banner. Bottom: the stack ends right at "We ...". */
+  margin: calc(var(--above-h) - var(--pad)) 0 var(--below-h);
+}
+
+/* Ghost stack: blurred, translucent rows of "COMING SOON" that slide in
+   alternating directions. Sits under the link and, mirrored, above it. */
+
+.stack {
+  position: absolute; /* background only: takes no layout space */
+  left: 0;
+  right: 0;
+  overflow: hidden;
+  pointer-events: none;
+  color: var(--mentis-coming-soon-text);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 18%, #000 82%, transparent),
+    linear-gradient(to bottom, #000 40%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent, #000 18%, #000 82%, transparent),
+    linear-gradient(to bottom, #000 40%, transparent);
+  mask-composite: intersect;
+}
+.below { top: 100%; height: var(--below-h); }
+.above { bottom: 100%; height: var(--above-h); }
+/* Mirrored: rows are anchored to the bottom and fade out going up. */
+.above {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 18%, #000 82%, transparent),
+    linear-gradient(to top, #000 40%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 18%, #000 82%, transparent),
+    linear-gradient(to top, #000 40%, transparent);
+}
+.row {
+  position: absolute;
+  left: 0;
+  display: flex;
+  width: max-content;
+  font-family: var(--ms-display), system-ui, sans-serif;
+  font-weight: 800;
+  text-transform: uppercase;
+  white-space: nowrap;
+  animation: slideLeft 40s linear infinite;
+}
+.half { display: flex; flex: none; }
+.half > span { padding-right: 1.4em; }
+.half > span::after { content: "·"; padding-left: 1.4em; }
+@keyframes slideLeft { to { transform: translateX(-50%); } }
+@keyframes slideRight { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+
+.row1 { top: 0; font-size: 1.15rem; opacity: 0.38; filter: blur(1px); animation-duration: 38s; }
+.row2 { top: 1.35rem; font-size: 1.5rem; opacity: 0.28; filter: blur(1.8px); animation-name: slideRight; animation-duration: 50s; }
+.row3 { top: 3rem; font-size: 1.9rem; opacity: 0.18; filter: blur(2.8px); animation-duration: 62s; }
+.row4 { top: 5rem; font-size: 2.4rem; opacity: 0.1; filter: blur(4px); animation-name: slideRight; animation-duration: 76s; }
+
+.above .row1 { top: auto; bottom: 0; }
+.above .row2 { top: auto; bottom: 1.35rem; }
+.above .row3 { top: auto; bottom: 3rem; }
+.above .row4 { top: auto; bottom: 5rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .row { animation: none; }
+}
