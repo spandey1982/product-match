@@ -3,12 +3,11 @@ import { ENABLE_MENTIS_COLOUR_CUSTOMIZER } from "@/lib/mentis-coming-soon/config
 import { DEFAULT_COLOURS, themeCssVariables } from "@/lib/mentis-coming-soon/theme";
 import { ColourCustomizer } from "./colour-customizer/ColourCustomizer";
 import { AnimatedWordCycle } from "./AnimatedWordCycle";
-import { ComingSoonHeadline } from "./ComingSoonHeadline";
+import { LinkWithGhosts } from "./LinkWithGhosts";
 import { bodyFont, displayFont } from "./fonts";
 import { ContactLine } from "./ContactLine";
 import { LeaveContact } from "./LeaveContact";
 import { TrialCta } from "./TrialCta";
-import { PeekLink } from "./PeekLink";
 import { VisitCounter } from "./VisitCounter";
 import { MentisBrandHeader } from "./MentisBrandHeader";
 import styles from "./coming-soon.module.css";
@@ -28,11 +27,10 @@ export function ComingSoonPage() {
       <MentisBrandHeader />
       <main className={styles.main}>
         <div className={styles.group}>
-          <ComingSoonHeadline />
+          <LinkWithGhosts />
           <AnimatedWordCycle />
           <TrialCta />
           <LeaveContact />
-          <PeekLink />
         </div>
       </main>
       <ContactLine />

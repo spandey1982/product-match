@@ -93,9 +93,12 @@
   background: var(--mentis-tagline-background);
   border-radius: 999px;
   text-decoration: none;
-  transition: transform 0.15s, filter 0.15s;
+  transition: filter 0.15s;
+  will-change: transform; /* moved by TrialCta's magnetic pull */
 }
-.trialCta:hover { transform: translateY(-2px); filter: brightness(1.08); }
+.magnetField { display: inline-block; } /* static box the pull is measured from */
+.trialLabel { display: inline-block; will-change: transform; }
+.trialCta:hover { filter: brightness(1.08); }
 .trialCta:focus-visible { outline: 3px solid var(--mentis-word-emphasis); outline-offset: 3px; }
 .trialCheck {
   display: inline-flex;
