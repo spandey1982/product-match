@@ -49,8 +49,10 @@
 .mh a { color: inherit; }
 .mh :focus-visible { outline: 3px solid var(--violet); outline-offset: 3px; border-radius: 4px; }
 .mh-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.mh-skip { position: absolute; left: 8px; top: -60px; z-index: 100; background: var(--ink); color: var(--on-primary); padding: 10px 16px; border-radius: 8px; }
-.mh-skip:focus { top: 8px; }
+.mh-skip { position: fixed; left: 8px; top: -60px; z-index: 100; background: var(--ink); color: var(--on-primary) !important; padding: 10px 16px; border-radius: 8px; }
+/* fixed + :focus-visible: after a client-side navigation Next.js focuses the first non-fixed
+   element on the page, which would pop this link open for mouse users. Keyboard Tab still shows it. */
+.mh-skip:focus-visible { top: 8px; }
 .mh-wrap { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
 .mh-hand { font-family: var(--hand); }
 
